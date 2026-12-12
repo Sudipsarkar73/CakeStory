@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profile Details | CakeStory{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/profile-details.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ================= PROFILE DETAILS ================= -->
+
+<main class="profile-details-page">
+
+    <div class="profile-details-container">
+
+        <!-- HEADER -->
+
+        <div class="profile-details-header">
+
+            <a href="{% url 'profile' %}" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to My Account
+            </a>
+
+            <div class="details-title">
+
+                <div class="details-title-icon">
+                    <i class="fa-regular fa-user"></i>
+                </div>
+
+                <div>
+
+                    <h1>Profile Details</h1>
+
+                    <p>
+                        Manage your personal information.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FORM CARD -->
+
+        <div class="profile-details-card">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <!-- FULL NAME -->
+
+                <div class="form-group">
+
+                    <label for="full_name">
+                        Full Name
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-regular fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="full_name"
+                            name="full_name"
+                            placeholder="Enter your full name"
+                            value="{{ request.user.get_full_name }}"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ request.user.email }}"
+                            readonly
+                        >
+
+                    </div>
+
+                    <small class="field-note">
+                        <i class="fa-solid fa-lock"></i>
+                        Email address cannot be changed here.
+                    </small>
+
+                </div>
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                            value="{{ profile.phone }}"
+                            maxlength="15"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- ACTIONS -->
+
+                <div class="form-actions">
+
+                    <a href="{% url 'profile' %}"
+                       class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="save-btn">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- INFO -->
+
+        <div class="profile-details-info">
+
+            <i class="fa-solid fa-shield-heart"></i>
+
+            <div>
+
+                <strong>
+                    Your information is safe
+                </strong>
+
+                <p>
+                    Your personal information is securely stored
+                    and used only for your CakeStory account.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+{% endblock %}

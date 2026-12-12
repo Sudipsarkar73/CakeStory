@@ -1,0 +1,582 @@
+/* ==============================================
+   CakeStory — shared About / Contact / Footer
+   Used on ALL pages
+   ============================================== */
+
+/* ---------- GLOBAL ---------- */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ---------- ABOUT SECTION ---------- */
+
+.site-section {
+    padding: 60px 5%;
+    font-family: "DM Sans", "Poppins", sans-serif;
+    color: #222;
+    scroll-margin-top: 104px;
+}
+
+.site-about {
+    background: linear-gradient(135deg, #fff6f8 0%, #ffe9ef 100%);
+}
+
+.site-about-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.site-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.site-title span {
+    color: #e84c6c;
+}
+
+.site-title h2 {
+    font-family: "Playfair Display", "Georgia", serif;
+    font-size: 33px;
+    color: #271b16;
+    margin-bottom: 8px;
+}
+
+.site-title .site-rule {
+    color: #e84c6c;
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+.site-title p {
+    margin: 10px auto 0;
+    max-width: 620px;
+    color: #6a5a57;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 46px;
+    align-items: center;
+}
+
+.about-text h3 {
+    font-family: "Playfair Display", "Georgia", serif;
+    font-size: 25px;
+    color: #3a211a;
+    margin-bottom: 16px;
+}
+
+.about-text p {
+    color: #5f514d;
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 14px;
+}
+
+.about-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 24px;
+    margin-top: 22px;
+}
+
+.about-points div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #442e28;
+}
+
+.about-points i {
+    color: #e84c6c;
+    font-size: 15px;
+}
+
+.about-visual {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(222, 82, 120, 0.22);
+    min-height: 300px;
+}
+
+.about-visual img {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+    display: block;
+}
+/* ---------- CONTACT ---------- */
+.site-contact {
+    background: #fff;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 50px;
+    max-width: 1040px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.contact-info h3 {
+    font-family: "Playfair Display", "Georgia", serif;
+    font-size: 25px;
+    color: #3a211a;
+    margin-bottom: 14px;
+}
+
+.contact-info p {
+    color: #6a5a55;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+.contact-row {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    margin-bottom: 22px;
+}
+
+.contact-row .icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ffeef2;
+    color: #e84c6c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.contact-row strong {
+    display: block;
+    font-size: 13.5px;
+    color: #3a2b26;
+    margin-bottom: 3px;
+}
+
+.contact-row span {
+    font-size: 13px;
+    color: #7d6d68;
+    line-height: 1.6;
+}
+
+.contact-form {
+    background: #fff8f9;
+    border: 1px solid #f7e0e5;
+    border-radius: 16px;
+    padding: 30px;
+}
+
+.contact-form h3 {
+    font-family: "Playfair Display", "Georgia", serif;
+    font-size: 22px;
+    color: #3a211a;
+    margin-bottom: 18px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ecd5da;
+    border-radius: 9px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: #3a2b26;
+    outline: none;
+    margin-bottom: 14px;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #e84c6c;
+    box-shadow: 0 0 0 3px rgba(232, 76, 108, 0.12);
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #ef5374, #e84c6c);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+
+.contact-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(232, 76, 108, 0.3);
+}
+/* ---------- FOOTER ---------- */
+.site-footer {
+    background: #2b1a16;
+    color: #cbbfba;
+    font-family: "DM Sans", "Poppins", sans-serif;
+}
+
+.site-footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 5% 0;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-col h4 {
+    font-family: "Playfair Display", "Georgia", serif;
+    color: #fff;
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+.footer-brand p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.footer-col a {
+    display: block;
+    color: #cbbfba;
+    text-decoration: none;
+    font-size: 13.5px;
+    padding: 4px 0;
+    transition: 0.25s;
+}
+
+.footer-col a:hover {
+    color: #ff8ba6;
+    padding-left: 5px;
+}
+
+.social-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.social-row a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #3d2a24;
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    padding: 0 !important;
+}
+
+.social-row a:hover {
+    background: #e84c6c;
+    padding-left: 0 !important;
+}
+
+.footer-bottom {
+    border-top: 1px solid #452f28;
+    margin-top: 42px;
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #9c8c86;
+}
+
+/* ---------- SHARED LOGO LINK ---------- */
+a.logo,
+a.logo-section {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .site-footer-inner {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-title h2 {
+        font-size: 26px;
+    }
+
+    .about-points {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .site-footer-inner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .footer-bottom {
+        justify-content: center;
+        text-align: center;
+    }
+}
+/* ==============================================
+   SHARED TOP BAR + NAVBAR / HEADER
+   Normalizes position, size and style on ALL pages
+   ============================================== */
+
+.top-bar,
+.topbar {
+    height: 40px;
+    font-size: 13px;
+    padding: 0 5%;
+}
+
+.navbar,
+.header,
+body > header {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    height: 88px;
+    padding: 0 5%;
+
+    border-bottom: 1px solid #f3e3e6;
+    box-shadow: 0 2px 14px rgba(180, 60, 90, 0.08);
+}
+
+/* bare <header> on login / register */
+body > header {
+    padding: 0 40px;
+}
+
+@media (max-width: 900px) {
+    .navbar,
+    .header {
+        height: 76px;
+        padding: 0 4%;
+    }
+}
+
+@media (max-width: 600px) {
+    .top-bar,
+    .topbar {
+        height: 34px;
+        font-size: 11px;
+    }
+
+    .navbar,
+    .header {
+        height: 64px;
+        padding: 0 15px;
+    }
+
+    body > header {
+        padding: 10px 20px;
+    }
+}
+/* ==============================================
+   SHARED SITE NAVBAR — identical on every page
+   ============================================== */
+
+.site-nav {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    height: 82px;
+    min-height: 82px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    background: #fffafa;
+    border-bottom: 1px solid #f3e3e6;
+    box-shadow: 0 2px 14px rgba(180, 60, 90, 0.08);
+    font-family: "DM Sans", "Poppins", sans-serif;
+}
+
+/* logo */
+.sn-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.sn-logo-icon {
+    font-size: 34px;
+    line-height: 1;
+}
+
+.sn-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.sn-logo-text strong {
+    font-family: "Playfair Display", serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #59352f;
+}
+
+.sn-logo-text strong span {
+    color: #cc6c66;
+}
+
+.sn-logo-text small {
+    font-size: 10px;
+    color: #777;
+    letter-spacing: 0.4px;
+}
+
+/* menu */
+.sn-menu {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.sn-menu a {
+    color: #222;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.sn-menu a i {
+    font-size: 10px;
+    margin-left: 5px;
+}
+
+.sn-menu a:hover,
+.sn-menu a.active {
+    color: #e84c6c;
+}
+
+/* action icons */
+.sn-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.sn-actions > a,
+.search-btn {
+    border: 0;
+    background: transparent;
+    color: #614741;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.sn-actions > a:hover,
+.search-btn:hover {
+    color: #c76560;
+}
+
+.sn-cart {
+    position: relative;
+}
+
+.sn-cart span {
+    position: absolute;
+    top: -9px;
+    right: -10px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #c76560;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 8px;
+}
+@media (max-width: 900px) {
+    .site-nav {
+        height: 76px;
+        padding: 0 4%;
+    }
+    .sn-menu {
+        display: none;
+    }
+    .sn-actions {
+        gap: 18px;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-nav {
+        height: 64px;
+        padding: 0 15px;
+    }
+    .sn-logo-icon {
+        font-size: 28px;
+    }
+    .sn-logo-text strong {
+        font-size: 21px;
+    }
+    .sn-logo-text small {
+        display: none;
+    }
+    .sn-actions {
+        gap: 14px;
+        font-size: 18px;
+    }
+}

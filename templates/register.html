@@ -1,0 +1,336 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CakeStory — Create Account{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<!-- ================= REGISTER HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <span class="script">Every story...💗</span>
+
+        <span class="script big">starts with a slice</span>
+
+        <p>
+            Create your CakeStory account and start your sweet journey with us!
+        </p>
+
+        <div class="divider">💗</div>
+
+    </div>
+
+    <div class="login-card register-card">
+
+        <div class="brand-icon">🎂</div>
+
+        <div class="brand-name">
+            Cake<span>Story</span>
+        </div>
+
+        <div class="brand-tag">
+            Every Bite Tells a Story
+        </div>
+
+        <h2>Join CakeStory! 💗</h2>
+
+        <p class="subtitle">
+            Create an account to start ordering sweetness
+        </p>
+
+        <!-- ================= REGISTER FORM ================= -->
+
+        <form method="POST" action="{% url 'register' %}">
+            {% csrf_token %}
+
+            {% if error %}
+            <div style="color: #d32f2f; margin-bottom: 15px; text-align: center;">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            {% if otp_sent %}
+            <!-- ================= OTP VERIFICATION ================= -->
+
+            <div class="input-group">
+                <span class="icon-left">🔐</span>
+
+                <input
+                type="text"
+                name="otp"
+                placeholder="Enter 6-digit OTP"
+                maxlength="6"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                required
+                >
+            </div>
+
+            <p style="
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+            margin: 10px 0 18px;
+            ">
+            OTP has been sent to
+            <strong>{{ email }}</strong>
+        </p>
+
+        <input type="hidden" name="action" value="verify_otp">
+
+        <button
+        type="submit"
+        class="btn-login"
+        >
+        ✓ Verify OTP & Create Account
+    </button>
+
+    <button
+    type="submit"
+    name="action"
+    value="resend_otp"
+    class="resend-otp-btn"
+    formnovalidate
+    >
+    ↻ Resend OTP
+</button>
+
+{% else %}
+
+<!-- ================= FULL NAME ================= -->
+
+<div class="input-group">
+
+    <span class="icon-left">🧑</span>
+
+    <input
+    type="text"
+    name="full_name"
+    placeholder="Full Name"
+    value="{{ full_name|default:'' }}"
+    required
+    >
+
+</div>
+
+<!-- ================= EMAIL ================= -->
+
+<div class="input-group">
+
+    <span class="icon-left">✉️</span>
+
+    <input
+    type="email"
+    name="email"
+    placeholder="Email Address"
+    value="{{ email|default:'' }}"
+    required
+    >
+
+</div>
+
+<!-- ================= PHONE ================= -->
+
+<div class="input-group">
+
+    <span class="icon-left">📱</span>
+
+    <input
+    type="tel"
+    name="phone"
+    placeholder="Phone Number"
+    value="{{ phone|default:'' }}"
+    required
+    >
+
+</div>
+
+<!-- ================= PASSWORD ================= -->
+
+<div class="input-group">
+
+    <span class="icon-left">🔒</span>
+
+    <input
+    type="password"
+    name="password"
+    placeholder="Password"
+    required
+    >
+
+    <span class="icon-right">👁️</span>
+
+</div>
+
+<!-- ================= PASSWORD STRENGTH ================= -->
+
+<div class="strength-meter">
+
+    <span class="active"></span>
+    <span class="active"></span>
+    <span></span>
+    <span></span>
+
+</div>
+
+<!-- ================= CONFIRM PASSWORD ================= -->
+
+<div class="input-group">
+
+    <span class="icon-left">🔒</span>
+
+    <input
+    type="password"
+    name="confirm_password"
+    placeholder="Confirm Password"
+    required
+    >
+
+    <span class="icon-right">👁️</span>
+
+</div>
+
+<!-- ================= TERMS ================= -->
+
+<label class="terms">
+
+    <input
+    type="checkbox"
+    name="terms"
+    required
+    >
+
+    <span>
+        I agree to CakeStory's
+    </span>
+
+</label>
+
+<a href="{% url 'terms' %}" target="_blank">
+    Terms of Service
+</a>
+
+and
+
+<a href="{% url 'privacy' %}" target="_blank">
+    Privacy Policy
+</a>
+
+<!-- ================= SEND OTP ================= -->
+
+<input
+type="hidden"
+name="action"
+value="send_otp"
+>
+
+<button
+type="submit"
+class="btn-login"
+>
+➜ Send OTP
+</button>
+
+{% endif %}
+
+</form>
+
+<!-- ================= SOCIAL LOGIN ================= -->
+
+<div class="or-divider">
+    OR
+</div>
+
+<div class="social-row">
+
+    <button class="social-btn">
+        🇬 Continue with Google
+    </button>
+
+    <button class="social-btn">
+        📘 Continue with Facebook
+    </button>
+
+</div>
+
+<!-- ================= LOGIN LINK ================= -->
+
+<p class="signup-line">
+
+    Already have an account?
+
+    <a href="{% url 'login' %}">
+        Log In →
+    </a>
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <div class="feature">
+
+        <div class="circle">
+            🚚
+        </div>
+
+        <p>
+            Fast &amp; Fresh<br>
+            Delivery
+        </p>
+
+    </div>
+
+    <div class="feature">
+
+        <div class="circle">
+            🧁
+        </div>
+
+        <p>
+            Premium<br>
+            Quality
+        </p>
+
+    </div>
+
+    <div class="feature">
+
+        <div class="circle">
+            💳
+        </div>
+
+        <p>
+            100% Secure<br>
+            Payment
+        </p>
+
+    </div>
+
+    <div class="feature">
+
+        <div class="circle">
+            ❤️
+        </div>
+
+        <p>
+            Made<br>
+            With Love
+        </p>
+
+    </div>
+
+</section>
+{% endblock %}

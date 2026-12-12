@@ -1,0 +1,6 @@
+Django>=5.0,<6.0
+mysqlclient>=2.2.0
+python-dotenv>=1.0.0
+razorpay>=1.4.0
+pandas>=2.0.0
+beautifulsoup4>=4.12.0

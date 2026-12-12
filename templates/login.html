@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CakeStory — Login{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+      <span class="script">Happiness is... 💗</span>
+      <span class="script big">a slice of Cake</span>
+      <p>Log in to your CakeStory and make every celebration sweeter!</p>
+      <div class="divider">💗</div>
+    </div>
+
+    <div class="login-card">
+      <div class="brand-icon">🎂</div>
+      <div class="brand-name">Cake<span>Story</span></div>
+      <div class="brand-tag">Every Bite Tells a Story</div>
+
+      <h2>Welcome Back! 💗</h2>
+      <p class="subtitle">Log in to continue your sweet journey</p>
+
+      <form method="POST" action="{% url 'login' %}">
+
+    {% csrf_token %}
+
+    {% if error %}
+        <div style="color: #d32f2f; margin-bottom: 15px; text-align: center;">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <div class="input-group">
+        <span class="icon-left">✉️</span>
+        <input
+            type="email"
+            name="email"
+            placeholder="Email Address / Phone"
+            value="{{ request.POST.email }}"
+            required
+        >
+    </div>
+
+    <div class="input-group">
+        <span class="icon-left">🔒</span>
+        <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+        >
+        <span class="icon-right">👁️</span>
+    </div>
+
+    <div class="row-between">
+
+        <label class="remember">
+            <input type="checkbox" checked>
+            Remember me
+        </label>
+
+        <a href="{% url 'forgot_password' %}" class="forgot">
+            Forgot Password?
+        </a>
+
+    </div>
+
+    <button type="submit" class="btn-login">
+        ➜ Log In
+    </button>
+
+</form>
+
+      <div class="or-divider">OR</div>
+
+    <p class="signup-line">New to CakeStory? <a href="{% url 'register' %}">Create an Account →</a></p>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <div class="circle">🚚</div>
+      <p>Fast &amp; Fresh<br>Delivery</p>
+    </div>
+    <div class="feature">
+      <div class="circle">🧁</div>
+      <p>Premium<br>Quality</p>
+    </div>
+    <div class="feature">
+      <div class="circle">💳</div>
+      <p>100% Secure<br>Payment</p>
+    </div>
+    <div class="feature">
+      <div class="circle">❤️</div>
+      <p>Made<br>With Love</p>
+    </div>
+  </section>
+{% endblock %}

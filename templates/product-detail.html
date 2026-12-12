@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | CakeStory{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/product-detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="pd-wrap">
+
+    <div class="pd-breadcrumb">
+        <a href="{% url 'home' %}">Home</a>
+        <span>›</span>
+        <a href="{% url 'categories' %}">Categories</a>
+        <span>›</span>
+        <b>{{ product.name }}</b>
+    </div>
+
+    <div class="pd-main">
+        <div class="pd-image">
+            {% if product.image %}
+                <img src="{% static 'images/' %}{{ product.image }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="pd-no-img">No Image</div>
+            {% endif %}
+        </div>
+
+        <div class="pd-info">
+            <p class="pd-category">{{ product.category.name }}</p>
+            <h1>{{ product.name }}</h1>
+            <p class="pd-price">₹{{ product.price }}</p>
+
+            <p class="pd-desc">
+                {% if product.description %}
+                    {{ product.description }}
+                {% else %}
+                    Freshly baked with premium ingredients. Perfect for every celebration.
+                {% endif %}
+            </p>
+
+            <div class="pd-details-box">
+                <h3>Product Details</h3>
+                <ul>
+                    <li><span>Category</span><strong>{{ product.category.name }}</strong></li>
+                    <li><span>Weight</span><strong>500 g</strong></li>
+                    <li><span>Serves</span><strong>4–6 people</strong></li>
+                    <li><span>Flavour</span><strong>{{ product.category.name }}</strong></li>
+                    <li><span>Egg / Eggless</span><strong>Eggless</strong></li>
+                    <li><span>Delivery</span><strong>24–48 hours</strong></li>
+                    <li><span>Best for</span><strong>Birthdays, Parties, Gifting</strong></li>
+                </ul>
+            </div>
+
+            <div class="pd-actions">
+                <a href="{% url 'add_to_cart' product.id %}" class="pd-btn cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Add to Cart
+                </a>
+                {% if user.is_authenticated %}
+                    {% if in_wishlist %}
+                        <a href="{% url 'remove_from_wishlist' product.id %}" class="pd-btn wish active">
+                            <i class="fa-solid fa-heart"></i>
+                        </a>
+                    {% else %}
+                        <a href="{% url 'add_to_wishlist' product.id %}" class="pd-btn wish">
+                            <i class="fa-regular fa-heart"></i>
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'login' %}" class="pd-btn wish">
+                        <i class="fa-regular fa-heart"></i>
+                    </a>
+                {% endif %}
+            </div>
+
+            <ul class="pd-meta">
+                <li><i class="fa-solid fa-truck"></i> Delivery in 24–48 hrs</li>
+                <li><i class="fa-solid fa-shield-halved"></i> Safe packaging</li>
+                <li><i class="fa-solid fa-star"></i> Freshly baked</li>
+            </ul>
+        </div>
+    </div>
+
+    {% if reviews %}
+    <div class="pd-reviews">
+        <h2>Customer Reviews</h2>
+        {% for r in reviews %}
+        <div class="pd-review-card">
+            <strong>{{ r.user.first_name|default:r.user.username }}</strong>
+            <span class="stars">{{ r.rating }}/5 ⭐</span>
+            <p>{{ r.comment|default:"No comment." }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if recommended %}
+    <div class="pd-related">
+        <h2>Recommended for you</h2>
+        <p class="pd-rec-sub">Smart picks based on this cake (pandas)</p>
+        <div class="pd-related-grid">
+            {% for p in recommended %}
+            <a href="{% url 'product_detail' p.id %}" class="pd-related-card">
+                {% if p.image %}
+                    <img src="{% static 'images/' %}{{ p.image }}" alt="{{ p.name }}">
+                {% endif %}
+                <h4>{{ p.name }}</h4>
+                <p>₹{{ p.price }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+</section>
+{% endblock %}

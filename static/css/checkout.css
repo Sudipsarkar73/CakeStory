@@ -1,0 +1,16 @@
+.checkout-container { max-width: 1100px; margin: 50px auto; padding: 20px; }
+.checkout-container h1 { margin-bottom: 30px; }
+.checkout-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+.checkout-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+.checkout-card h2 { margin-bottom: 20px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; margin-bottom: 7px; font-weight: 600; }
+.form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box;
+}
+.form-group textarea { min-height: 100px; resize: vertical; }
+.summary-row { display: flex; justify-content: space-between; margin: 15px 0; }
+.total-row { display: flex; justify-content: space-between; font-size: 20px; font-weight: bold; border-top: 1px solid #ddd; padding-top: 20px; }
+.place-order { width: 100%; border: none; padding: 15px; margin-top: 20px; border-radius: 8px; background: #f23668; color: white; font-size: 16px; font-weight: bold; cursor: pointer; }
+.back-cart { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #f23668; }
+@media (max-width: 768px) { .checkout-grid { grid-template-columns: 1fr; } }

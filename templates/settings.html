@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Settings | CakeStory{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/settings.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ================= SETTINGS ================= -->
+
+<main class="settings-page">
+
+    <div class="settings-container">
+
+        <!-- HEADER -->
+
+        <div class="settings-header">
+
+            <a href="{% url 'profile' %}" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to My Account
+            </a>
+
+            <div class="settings-title">
+
+                <div class="settings-title-icon">
+                    <i class="fa-solid fa-gear"></i>
+                </div>
+
+                <div>
+                    <h1>Settings</h1>
+                    <p>Manage your account and security settings.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SETTINGS CARD -->
+
+        <div class="settings-card">
+
+            <!-- ACCOUNT -->
+
+            <div class="settings-section">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h2>Account</h2>
+                        <p>Manage your account information.</p>
+                    </div>
+
+                </div>
+
+                <a href="{% url 'profile_details' %}"
+                   class="settings-item">
+
+                    <div class="item-icon">
+                        <i class="fa-solid fa-user-pen"></i>
+                    </div>
+
+                    <div class="item-content">
+                        <strong>Profile Details</strong>
+                        <span>Update your name and phone number.</span>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right item-arrow"></i>
+
+                </a>
+
+            </div>
+
+            <!-- SECURITY -->
+
+            <div class="settings-section">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div>
+                        <h2>Security</h2>
+                        <p>Keep your CakeStory account secure.</p>
+                    </div>
+
+                </div>
+
+                <a href="{% url 'change_password' %}"
+                   class="settings-item">
+
+                    <div class="item-icon">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+
+                    <div class="item-content">
+                        <strong>Change Password</strong>
+                        <span>Update your account password.</span>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right item-arrow"></i>
+
+                </a>
+
+            </div>
+
+            <!-- ACCOUNT ACTIONS -->
+
+            <div class="settings-section">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </div>
+
+                    <div>
+                        <h2>Account Actions</h2>
+                        <p>Manage your current session.</p>
+                    </div>
+
+                </div>
+
+                <a href="{% url 'logout' %}"
+                   class="settings-item logout-item">
+
+                    <div class="item-icon">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </div>
+
+                    <div class="item-content">
+                        <strong>Logout</strong>
+                        <span>Sign out from your CakeStory account.</span>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right item-arrow"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- SECURITY INFO -->
+
+        <div class="settings-info">
+
+            <i class="fa-solid fa-shield-heart"></i>
+
+            <div>
+                <strong>Your account is protected</strong>
+
+                <p>
+                    Keep your password private and never share it
+                    with anyone.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+{% endblock %}

@@ -1,0 +1,701 @@
+/* =========================================================
+   CAKESTORY - CONTACT US PAGE
+   ========================================================= */
+
+/* Google Fonts and Font Awesome are linked in contact.html's
+   <head>, like on every other CakeStory page. */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #fffaf8;
+    color: #4f3530;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.top-bar {
+    height: 36px;
+    padding: 0 6%;
+
+    background: linear-gradient(90deg, #f65e79, #ec5773);
+    color: #fff;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 10px;
+}
+
+.top-bar p {
+    margin: 0;
+}
+
+.top-bar i {
+    margin-right: 5px;
+    color: #ffd2cc;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.site-nav {
+    height: 82px;
+
+    padding: 0 6%;
+
+    background: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #f1dfdb;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+}
+
+
+/* LOGO */
+
+.sn-logo {
+    display: flex;
+    align-items: center;
+}
+
+.sn-logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.sn-logo-text strong {
+    font-family: "Playfair Display", serif;
+
+    font-size: 29px;
+
+    color: #59352f;
+
+    line-height: 1;
+}
+
+.sn-logo-text strong span {
+    color: #cc6c66;
+}
+
+.sn-logo-text small {
+    margin-top: 5px;
+
+    color: #9c7e77;
+
+    font-size: 8px;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* NAV MENU */
+
+.sn-menu {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.sn-menu a {
+    color: #654b45;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    padding: 30px 0;
+
+    position: relative;
+
+    transition: 0.3s;
+}
+
+.sn-menu a:hover,
+.sn-menu a.active {
+    color: #c76560;
+}
+
+.sn-menu a.active::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 19px;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: #c76560;
+
+    border-radius: 5px;
+}
+
+.sn-menu i {
+    font-size: 7px;
+    margin-left: 3px;
+}
+
+
+/* ACTIONS */
+
+.sn-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.sn-actions > a,
+.search-btn {
+    border: 0;
+    background: transparent;
+
+    color: #614741;
+
+    font-size: 16px;
+    font-family: inherit;
+
+    transition: 0.3s;
+}
+
+.sn-actions > a:hover,
+.search-btn:hover {
+    color: #c76560;
+}
+
+.sn-cart {
+    position: relative;
+}
+
+.sn-cart span {
+    position: absolute;
+
+    top: -9px;
+    right: -10px;
+
+    width: 17px;
+    height: 17px;
+
+    border-radius: 50%;
+
+    background: #c76560;
+    color: white;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.site-section {
+    padding: 80px 7%;
+}
+
+.site-contact {
+    background: #fff7f4;
+}
+
+.site-title {
+    max-width: 700px;
+
+    margin: 0 auto 45px;
+
+    text-align: center;
+}
+
+.site-title h2 {
+    font-family: "Playfair Display", serif;
+
+    color: #59332e;
+
+    font-size: 32px;
+
+    margin-bottom: 8px;
+}
+
+.site-title h2 span {
+    color: #ca6b65;
+}
+
+.site-rule {
+    margin: 7px 0;
+
+    color: #d07871;
+
+    font-size: 13px;
+
+    letter-spacing: 3px;
+}
+
+.site-title p {
+    color: #8c756f;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+.contact-grid {
+    max-width: 1100px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 0.9fr 1.1fr;
+
+    gap: 25px;
+}
+
+.contact-info,
+.contact-form {
+    padding: 30px;
+
+    background: #fff;
+
+    border: 1px solid #efddd8;
+
+    border-radius: 17px;
+}
+
+.contact-info h3,
+.contact-form h3 {
+    font-family: "Playfair Display", serif;
+
+    color: #59352f;
+
+    font-size: 21px;
+
+    margin-bottom: 12px;
+}
+
+.contact-info > p {
+    color: #89736d;
+
+    font-size: 11px;
+
+    margin-bottom: 23px;
+}
+
+.contact-row {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 17px 0;
+}
+
+.contact-row .icon {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #f8e2dd;
+
+    color: #bf625c;
+
+    display: grid;
+    place-items: center;
+}
+
+.contact-row strong,
+.contact-row span {
+    display: block;
+}
+
+.contact-row strong {
+    color: #5d403a;
+
+    font-size: 11px;
+}
+
+.contact-row span {
+    color: #89736e;
+
+    font-size: 10px;
+}
+
+.contact-form {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.form-row {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+
+    padding: 11px;
+
+    border: 1px solid #e9d8d3;
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background: #fffdfc;
+
+    font-size: 11px;
+
+    color: #4f3530;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #cc716a;
+}
+
+.contact-form textarea {
+    min-height: 120px;
+
+    resize: vertical;
+}
+
+.contact-form button {
+    align-self: flex-start;
+
+    padding: 10px 18px;
+
+    border: 0;
+
+    border-radius: 7px;
+
+    background: #c86c66;
+
+    color: #fff;
+
+    font-size: 10px;
+
+    font-weight: 600;
+}
+
+.contact-form button:hover {
+    background: #a9544f;
+}
+
+
+/* =========================================================
+   NAVBAR RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+    .sn-menu {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 800px) {
+    .top-bar {
+        padding: 0 4%;
+        font-size: 8px;
+    }
+
+    .site-nav {
+        height: 70px;
+        padding: 0 5%;
+    }
+
+    .sn-menu {
+        display: none;
+    }
+
+    .sn-actions {
+        margin-left: auto;
+        margin-right: 17px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .top-bar {
+        display: none;
+    }
+
+    .sn-logo-text strong {
+        font-size: 23px;
+    }
+
+    .sn-logo-text small {
+        font-size: 6px;
+    }
+
+    .sn-actions {
+        gap: 11px;
+    }
+
+    .sn-actions > a,
+    .search-btn {
+        font-size: 14px;
+    }
+
+    .site-section {
+        padding: 55px 5%;
+    }
+
+    .site-title h2 {
+        font-size: 27px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 22px;
+    }
+}
+
+
+/* =========================================================
+   FOOTER FEATURES
+========================================================= */
+
+.footer-features {
+    padding: 30px 7%;
+
+    background: #fff;
+
+    border-top: 1px solid #f0dfdb;
+    border-bottom: 1px solid #f0dfdb;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 25px;
+}
+
+.footer-item {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 11px;
+}
+
+.footer-item > i {
+    color: #c96b65;
+
+    font-size: 21px;
+}
+
+.footer-item h3 {
+    color: #5f443e;
+
+    font-size: 11px;
+}
+
+.footer-item p {
+    margin-top: 2px;
+
+    color: #917a73;
+
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.site-footer {
+    padding: 50px 7% 18px;
+
+    background: #4c2e2a;
+
+    color: #fff;
+}
+
+.site-footer-inner {
+    max-width: 1150px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+
+    gap: 35px;
+}
+
+.footer-col {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.footer-col h4 {
+    font-family: "Playfair Display", serif;
+
+    font-size: 16px;
+
+    margin-bottom: 5px;
+}
+
+.footer-col p,
+.footer-col a {
+    color: #d6c0bb;
+
+    font-size: 9px;
+
+    line-height: 1.6;
+}
+
+.footer-col a:hover {
+    color: #fff;
+}
+
+.footer-brand p {
+    max-width: 280px;
+}
+
+.social-row {
+    display: flex;
+
+    gap: 7px;
+
+    margin-top: 8px;
+}
+
+.social-row a {
+    width: 31px;
+    height: 31px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.1);
+
+    display: grid;
+
+    place-items: center;
+}
+
+.social-row a:hover {
+    background: #c96b65;
+}
+
+.footer-bottom {
+    max-width: 1150px;
+
+    margin: 35px auto 0;
+
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(255,255,255,0.15);
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #c7afaa;
+
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   FOOTER RESPONSIVE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .footer-features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .site-footer-inner {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+
+    .footer-features {
+        grid-template-columns: 1fr;
+
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .footer-item {
+        justify-content: flex-start;
+    }
+
+    .site-footer-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+
+        gap: 6px;
+
+        text-align: center;
+    }
+}

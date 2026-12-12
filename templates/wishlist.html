@@ -1,0 +1,384 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CakeStory - Wishlist{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/profile-sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+    <link rel="stylesheet" href="{% static 'css/wishlist.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="wishlist-container">
+
+    <!-- =================================================
+         LEFT SIDEBAR
+    ================================================== -->
+
+    <aside class="profile-sidebar">
+
+        <!-- USER -->
+
+        <div class="sidebar-user">
+
+            <div class="user-icon">
+
+                <i class="fa-regular fa-user"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    {{ request.user.get_full_name }}
+                </h3>
+
+                <p>
+                    {{ request.user.email }}
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- MENU -->
+
+        <div class="side-menu">
+
+            <!-- MY ACCOUNT -->
+
+            <a href="{% url 'profile' %}">
+
+                <i class="fa-regular fa-user"></i>
+
+                <span>
+                    My Account
+                </span>
+
+            </a>
+
+            <!-- ORDERS -->
+
+            <a href="{% url 'order' %}">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                <span>
+                    Orders
+                </span>
+
+            </a>
+
+            <!-- ADDRESSES -->
+
+            <a href="{% url 'addresses' %}">
+
+                <i class="fa-regular fa-compass"></i>
+
+                <span>
+                    Addresses
+                </span>
+
+            </a>
+
+            <!-- WISHLIST -->
+
+            <a href="{% url 'wishlist' %}"
+               class="active">
+
+                <i class="fa-regular fa-heart"></i>
+
+                <span>
+                    Wishlist
+                </span>
+
+            </a>
+
+            <!-- REVIEWS -->
+
+            <a href="{% url 'reviews' %}">
+
+                <i class="fa-regular fa-star"></i>
+
+                <span>
+                    Reviews
+                </span>
+
+            </a>
+
+            <!-- SETTINGS -->
+
+            <a href="{% url 'settings' %}">
+
+                <i class="fa-solid fa-gear"></i>
+
+                <span>
+                    Settings
+                </span>
+
+            </a>
+
+        </div>
+
+        <!-- LOGOUT -->
+
+        <a href="{% url 'logout' %}"
+           class="logout">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>
+                Logout
+            </span>
+
+        </a>
+
+    </aside>
+
+    <!-- =================================================
+         WISHLIST CONTENT
+    ================================================== -->
+
+    <section class="wishlist-content">
+
+        <!-- PAGE HEADING -->
+
+        <div class="wishlist-heading">
+
+            <div>
+
+                <h1>
+                    My Wishlist
+                    <span>♡</span>
+                </h1>
+
+                <p>
+                    Your favourite cakes, saved for later.
+                </p>
+
+            </div>
+
+            {% if wishlist_items %}
+
+                <div class="wishlist-count">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                    {{ wishlist_items|length }} Items
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- =================================================
+             PRODUCTS
+        ================================================== -->
+
+        {% if wishlist_items %}
+
+            <div class="wishlist-grid">
+
+                {% for item in wishlist_items %}
+
+                    <div class="wishlist-product-card">
+
+                        <!-- PRODUCT IMAGE -->
+
+                        <div class="wishlist-image">
+
+                            <img
+                                src="{% static 'images/' %}{{ item.product.image }}"
+                                alt="{{ item.product.name }}">
+
+                            <!-- ACTIVE HEART -->
+
+                            <a href="{% url 'remove_from_wishlist' item.product.id %}"
+                               class="wishlist-heart active"
+                               title="Remove from Wishlist">
+
+                                <i class="fa-solid fa-heart"></i>
+
+                            </a>
+
+                        </div>
+
+                        <!-- PRODUCT DETAILS -->
+
+                        <div class="wishlist-product-info">
+
+                            <h3>
+                                {{ item.product.name }}
+                            </h3>
+
+                            <div class="wishlist-rating">
+
+                                <span>
+                                    ★★★★★
+                                </span>
+
+                            </div>
+
+                            <div class="wishlist-price">
+
+                                ₹{{ item.product.price }}
+
+                            </div>
+
+                            <!-- ACTIONS -->
+
+                            <div class="wishlist-actions">
+
+                                <a href="{% url 'add_to_cart' item.product.id %}"
+                                   class="wishlist-cart-btn">
+
+                                    <i class="fa-solid fa-cart-plus"></i>
+
+                                    Add to Cart
+
+                                </a>
+
+                                <a href="{% url 'remove_from_wishlist' item.product.id %}"
+                                   class="wishlist-remove-btn">
+
+                                    <i class="fa-regular fa-trash-can"></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <!-- =================================================
+                 EMPTY WISHLIST
+            ================================================== -->
+
+            <div class="wishlist-empty">
+
+                <div class="empty-heart">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </div>
+
+                <h2>
+                    Your Wishlist is Empty
+                </h2>
+
+                <p>
+                    You haven't saved any cakes yet.
+                    Explore our delicious collection and
+                    save your favourites here. 🎂
+                </p>
+
+                <a href="{% url 'categories' %}"
+                   class="explore-btn">
+
+                    <i class="fa-solid fa-cake-candles"></i>
+
+                    Explore Cakes
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section class="wishlist-features">
+
+    <div class="wishlist-feature">
+
+        <i class="fa-solid fa-truck"></i>
+
+        <div>
+
+            <h4>
+                Free Delivery
+            </h4>
+
+            <p>
+                On orders above ₹599
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="wishlist-feature">
+
+        <i class="fa-regular fa-credit-card"></i>
+
+        <div>
+
+            <h4>
+                Secure Payment
+            </h4>
+
+            <p>
+                100% safe & secure
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="wishlist-feature">
+
+        <i class="fa-regular fa-star"></i>
+
+        <div>
+
+            <h4>
+                Premium Quality
+            </h4>
+
+            <p>
+                Fresh & best ingredients
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="wishlist-feature">
+
+        <i class="fa-solid fa-headset"></i>
+
+        <div>
+
+            <h4>
+                24/7 Support
+            </h4>
+
+            <p>
+                We're here for you
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

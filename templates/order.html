@@ -1,0 +1,581 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CakeStory - My Orders{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/order.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profile-sidebar.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- =====================================================
+MAIN CONTENT
+===================================================== -->
+
+<main class="main-container">
+
+    <!-- =================================================
+    LEFT SIDEBAR
+    ================================================= -->
+
+    <aside class="profile-sidebar">
+
+        <div class="sidebar-user">
+
+            <div class="user-icon">
+                <i class="fa-regular fa-user"></i>
+            </div>
+
+            <div>
+                <h3>{{ request.user.get_full_name}}</h3>
+                <p>{{ request.user.email }}</p>
+            </div>
+
+        </div>
+
+        <div class="side-menu">
+
+            <a href="{% url 'profile' %}">
+                <i class="fa-regular fa-user"></i>
+                <span>My Account</span>
+            </a>
+
+            <a href="{% url 'order' %}" class="active">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>Orders</span>
+            </a>
+
+            <a href="{% url 'addresses' %}">
+                <i class="fa-regular fa-compass"></i>
+                <span>Addresses</span>
+            </a>
+
+            <a href="{% url 'wishlist' %}">
+                <i class="fa-regular fa-heart"></i>
+                <span>Wishlist</span>
+            </a>
+
+            <a href="{% url 'reviews' %}">
+                <i class="fa-regular fa-star"></i>
+                <span>Reviews</span>
+            </a>
+
+            <a href="{% url 'settings' %}">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </div>
+
+        <a href="{% url 'logout' %}" class="logout">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>Logout</span>
+
+        </a>
+
+    </aside>
+
+    <!-- =================================================
+    ORDERS SECTION
+    ================================================= -->
+
+    <section class="orders-section">
+
+        <!-- PAGE HEADING -->
+
+        <div class="orders-heading">
+
+            <div>
+
+                <h2>
+                    My Orders
+                    <span>♡</span>
+                </h2>
+
+                <p>
+                    Track and manage your orders
+                </p>
+
+            </div>
+
+            <form method="GET" action="{% url 'order' %}" class="search-box">
+
+                {% if status_filter %}
+                <input type="hidden"
+                name="status"
+                value="{{ status_filter }}">
+                {% endif %}
+
+                <input
+                type="text"
+                name="search"
+                value="{{ search_query }}"
+                placeholder="Search orders..."
+                >
+
+                <button type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- =================================================
+        TABS
+        ================================================= -->
+
+        <div class="order-tabs">
+
+            <div class="tabs">
+
+                <a href="{% url 'order' %}"
+                class="tab {% if not status_filter %}active{% endif %}">
+                All Orders
+            </a>
+
+            <a href="{% url 'order' %}?status=processing"
+            class="tab {% if status_filter == 'processing' %}active{% endif %}">
+            Processing
+        </a>
+
+        <a href="{% url 'order' %}?status=shipped"
+        class="tab {% if status_filter == 'shipped' %}active{% endif %}">
+        Shipped
+    </a>
+
+    <a href="{% url 'order' %}?status=delivered"
+    class="tab {% if status_filter == 'delivered' %}active{% endif %}">
+    Delivered
+</a>
+
+<a href="{% url 'order' %}?status=cancelled"
+class="tab {% if status_filter == 'cancelled' %}active{% endif %}">
+Cancelled
+</a>
+
+</div>
+
+<button class="filter-button">
+
+    <i class="fa-solid fa-filter"></i>
+
+    Filter
+
+</button>
+
+</div>
+
+<!-- =================================================
+DYNAMIC ORDERS
+================================================= -->
+
+{% for order in orders %}
+
+<div class="order-card">
+
+    <div class="order-image">
+
+        {% with first_item=order.items.all|first %}
+        {% if first_item.product.image %}
+        <img
+        src="{% static 'images/' %}{{ first_item.product.image }}"
+        alt="{{ first_item.product_name }}">
+        {% else %}
+        <i class="fa-solid fa-cake-candles"></i>
+        {% endif %}
+        {% endwith %}
+
+    </div>
+
+    <div class="order-info">
+
+        <h3>
+            Order #ORD{{ order.id }}
+        </h3>
+
+        <p class="order-date">
+            {{ order.created_at|date:"M d, Y" }}
+            at
+            {{ order.created_at|date:"h:i A" }}
+        </p>
+
+        {% for item in order.items.all %}
+        <p class="product-name">
+            {{ item.product_name }}
+        </p>
+
+        <p class="quantity">
+            Quantity: {{ item.quantity }}
+        </p>
+        {% endfor %}
+
+    </div>
+
+    <div class="order-status">
+
+        {% if order.status == 'delivered' %}
+
+        <span class="status delivered">
+            <i class="fa-regular fa-circle-check"></i>
+            Delivered
+        </span>
+
+        <p>Order Status</p>
+        <strong>Delivered</strong>
+
+        {% elif order.status == 'shipped' %}
+
+        <span class="status shipped">
+            <i class="fa-solid fa-truck"></i>
+            Shipped
+        </span>
+
+        <p>Order Status</p>
+        <strong>Shipped</strong>
+
+        {% elif order.status == 'cancelled' %}
+
+        <span class="status cancelled">
+            <i class="fa-solid fa-xmark"></i>
+            Cancelled
+        </span>
+
+        <p>Order Status</p>
+        <strong>Cancelled</strong>
+
+        {% else %}
+
+        <span class="status processing">
+            <i class="fa-regular fa-clock"></i>
+            Processing
+        </span>
+
+        <p>Order Status</p>
+        <strong>Processing</strong>
+
+        {% endif %}
+
+    </div>
+
+    <div class="order-actions">
+
+        <strong class="price">
+            ₹{{ order.total }}
+        </strong>
+
+        <button class="details">
+            <a href="{% url 'order_detail' order.id %}" class="details">
+                <i class="fa-solid fa-eye"></i>
+                View Details
+            </a>
+        </button>
+
+        {% if order.status != 'cancelled' %}
+        <a href="{% url 'buy_again' order.id %}" class="buy-again">
+
+            <i class="fa-solid fa-rotate"></i>
+
+            Buy Again
+
+        </a>
+        {% endif %}
+
+        {% if order.status == 'delivered' %}
+        <a href="{% url 'reviews' %}"
+        class="btn btn-outline-primary">
+        ⭐ Write Review
+    </a>
+    {% endif %}
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="order-card">
+
+    <div class="order-info">
+
+        <h3>No Orders Yet</h3>
+
+        <p class="order-date">
+            You haven't placed any orders yet.
+        </p>
+
+        <a href="{% url 'categories' %}" class="buy-again">
+            Start Shopping
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+<!-- =================================================
+PAGINATION
+================================================= -->
+
+{% if page_obj.has_other_pages %}
+
+<div class="pagination">
+
+    {% if page_obj.has_previous %}
+    <a
+    href="?page={{ page_obj.previous_page_number }}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}"
+    class="previous"
+    >
+    <i class="fa-solid fa-chevron-left"></i>
+    Previous
+</a>
+{% else %}
+<span class="previous disabled">
+    <i class="fa-solid fa-chevron-left"></i>
+    Previous
+</span>
+{% endif %}
+
+{% for num in page_obj.paginator.page_range %}
+
+{% if num == page_obj.number %}
+
+<span class="page active">
+    {{ num }}
+</span>
+
+{% else %}
+
+<a
+href="?page={{ num }}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}"
+class="page"
+>
+{{ num }}
+</a>
+
+{% endif %}
+
+{% endfor %}
+
+{% if page_obj.has_next %}
+
+<a
+href="?page={{ page_obj.next_page_number }}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}"
+class="next"
+>
+Next
+<i class="fa-solid fa-chevron-right"></i>
+</a>
+
+{% else %}
+
+<span class="next disabled">
+    Next
+    <i class="fa-solid fa-chevron-right"></i>
+</span>
+
+{% endif %}
+
+</div>
+
+{% endif %}
+
+</section>
+
+<!-- =================================================
+RIGHT SIDEBAR
+================================================= -->
+
+<aside class="right-sidebar">
+
+    <!-- ORDER SUMMARY -->
+
+    <div class="summary-card">
+
+        <div class="summary-title">
+
+            <div class="summary-icon">
+                <i class="fa-solid fa-gift"></i>
+            </div>
+
+            <h2>
+                Order Summary
+            </h2>
+
+        </div>
+
+        <div class="summary-row">
+            <span>Total Orders</span>
+            <strong>{{ total_orders }}</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Delivered</span>
+            <strong class="green">{{ delivered_orders }}</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Processing</span>
+            <strong class="orange">{{ processing_orders }}</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Shipped</span>
+            <strong class="blue">{{ shipped_orders }}</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Cancelled</span>
+            <strong class="red">{{ cancelled_orders }}</strong>
+        </div>
+
+        <button class="view-orders">
+            View All Orders
+        </button>
+
+    </div>
+
+    <!-- GIFT CARD -->
+
+    <div class="gift-card">
+
+        <div class="gift-content">
+
+            <h2>
+                Share the Happiness!
+            </h2>
+
+            <p>
+                Gift cakes to your loved ones
+                and make every occasion special.
+            </p>
+
+            <button>
+                Send a Gift
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+        <div class="gift-image">
+            <i class="fa-solid fa-gift"></i>
+        </div>
+
+    </div>
+
+    <!-- SUPPORT CARD -->
+
+    <div class="support-card">
+
+        <h2>
+            Need Help?
+        </h2>
+
+        <p class="support-text">
+            We're here to assist you
+        </p>
+
+        <div class="support-row">
+
+            <i class="fa-solid fa-phone"></i>
+
+            <span>
+                +91 12345 67890
+            </span>
+
+        </div>
+
+        <div class="support-row">
+
+            <i class="fa-regular fa-envelope"></i>
+
+            <span>
+                support@cakestory.com
+            </span>
+
+        </div>
+
+        <div class="support-row">
+
+            <i class="fa-regular fa-clock"></i>
+
+            <span>
+                Mon - Sun: 9:00 AM - 9:00 PM
+            </span>
+
+        </div>
+
+        <button class="contact-support">
+            Contact Support
+        </button>
+
+    </div>
+
+</aside>
+
+</main>
+
+<!-- =====================================================
+FEATURES
+===================================================== -->
+
+<section class="features">
+
+    <div class="feature">
+
+        <i class="fa-solid fa-truck"></i>
+
+        <div>
+            <h3>Free Delivery</h3>
+            <p>On orders above ₹599</p>
+        </div>
+
+    </div>
+
+    <div class="feature">
+
+        <i class="fa-regular fa-credit-card"></i>
+
+        <div>
+            <h3>Secure Payment</h3>
+            <p>100% safe & secure</p>
+        </div>
+
+    </div>
+
+    <div class="feature">
+
+        <i class="fa-regular fa-star"></i>
+
+        <div>
+            <h3>Premium Quality</h3>
+            <p>Fresh & best ingredients</p>
+        </div>
+
+    </div>
+
+    <div class="feature">
+
+        <i class="fa-solid fa-headset"></i>
+
+        <div>
+            <h3>24/7 Support</h3>
+            <p>We're here for you</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+ABOUT
+===================================================== -->
+
+<!-- =====================================================
+CONTACT
+===================================================== -->
+{% endblock %}

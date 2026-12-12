@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Reviews | CakeStory{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/reviews.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container review-container">
+
+    <a href="{% url 'order' %}" class="btn btn-outline-secondary mb-4">
+        ← Back to My Orders
+    </a>
+
+    <h2>⭐ My Reviews</h2>
+    <p>Share your experience with your delivered cakes.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-info">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% for order in delivered_orders %}
+        <div class="review-card">
+            <h5>Order #{{ order.id }}</h5>
+
+            {% for item in order.items.all %}
+                {% if item.product %}
+                    <div class="border rounded p-3 mb-3">
+                        <h6>{{ item.product_name }}</h6>
+
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <input type="hidden" name="order_id"
+                                   value="{{ order.id }}">
+                            <input type="hidden" name="product_id"
+                                   value="{{ item.product_id }}">
+
+                            <label class="form-label">Your Rating</label>
+                            <select name="rating" class="form-select mb-3"
+                                    required>
+                                <option value="">Select stars</option>
+                                <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+                                <option value="4">⭐⭐⭐⭐ - Very good</option>
+                                <option value="3">⭐⭐⭐ - Good</option>
+                                <option value="2">⭐⭐ - Fair</option>
+                                <option value="1">⭐ - Poor</option>
+                            </select>
+
+                            <label class="form-label">Your Review</label>
+                            <textarea name="comment"
+                                      class="form-control mb-3"
+                                      rows="3"
+                                      placeholder="How was your cake?"></textarea>
+
+                            <button type="submit" class="btn btn-review">
+                                Submit Review
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% empty %}
+        <div class="review-card">
+            No delivered orders are available for review yet.
+        </div>
+    {% endfor %}
+
+    <h3 class="mt-5 mb-3">Your Submitted Reviews</h3>
+
+    {% for review in reviews %}
+        <div class="review-card">
+            <h5>{{ review.product.name }}</h5>
+            <p class="stars">{{ review.rating }} / 5 ⭐</p>
+            <p>{{ review.comment|default:"No comment added." }}</p>
+            <small>{{ review.created_at|date:"d M Y, h:i A" }}</small>
+        </div>
+    {% empty %}
+        <p>You haven't submitted any reviews yet.</p>
+    {% endfor %}
+
+</div>
+{% endblock %}

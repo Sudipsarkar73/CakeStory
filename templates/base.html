@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CakeStory{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <div class="top-bar">
+        <div>
+            <i class="fa-regular fa-heart"></i>
+            Made with love, just for you! 💕
+        </div>
+        <div>
+            <i class="fa-solid fa-truck"></i>
+            Delivering Happiness!
+        </div>
+    </div>
+
+    <header class="site-nav">
+        <a href="{% url 'home' %}" class="sn-logo">
+            <span class="sn-logo-text">
+                <strong>Cake<span>Story</span></strong>
+                <small>Every Bite Tells a Story</small>
+            </span>
+        </a>
+
+        <nav class="sn-menu">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'categories' %}">
+                Categories <i class="fa-solid fa-chevron-down"></i>
+            </a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+        <div class="sn-actions">
+            <button class="search-btn" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}" title="My Account">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}" title="Login">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+            {% endif %}
+            <a href="{% url 'cart' %}" class="sn-cart" title="Shopping Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>{{ cart_count }}</span>
+            </a>
+        </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="footer-col footer-brand">
+                <h4>CakeStory</h4>
+                <p>Every Bite Tells a Story. Handcrafted cakes for every celebration — fresh, delicious, and made with love.</p>
+                <div class="social-row">
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.pinterest.com/" target="_blank" rel="noopener"><i class="fa-brands fa-pinterest"></i></a>
+                    <a href="https://wa.me/911234567890" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'categories' %}">Categories</a>
+                <a href="{% url 'about' %}">About Us</a>
+                <a href="{% url 'contact' %}">Contact</a>
+                <a href="{% url 'login' %}">Login</a>
+            </div>
+            <div class="footer-col">
+                <h4>Our Cakes</h4>
+                <a href="{% url 'birthday_cakes' %}">Birthday Cakes</a>
+                <a href="{% url 'anniversary_cakes' %}">Anniversary Cakes</a>
+                <a href="{% url 'chocolate_cakes' %}">Chocolate Cakes</a>
+                <a href="{% url 'cup_cakes' %}">Cup Cakes</a>
+                <a href="{% url 'photo_cake' %}">Photo Cakes</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="{% url 'cart' %}">Cart</a>
+                <a href="{% url 'profile' %}">My Account</a>
+                <a href="{% url 'order' %}">Order Status</a>
+                <a href="{% url 'reviews' %}">Reviews</a>
+                <a href="{% url 'privacy' %}">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 CakeStory. All rights reserved.</span>
+            <span>Made with ♡ &amp; fresh cream</span>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

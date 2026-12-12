@@ -1,0 +1,296 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CakeStory - Checkout{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="checkout-container">
+
+    <a href="{% url 'cart' %}" class="back-cart">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Cart
+    </a>
+
+    <h1>Checkout 💕</h1>
+
+    <div class="checkout-grid">
+
+        <!-- CUSTOMER DETAILS -->
+
+        <div class="checkout-card">
+
+            <h2>Delivery Details</h2>
+
+            <form method="post" id="checkoutForm">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label>Full Name</label>
+
+                    <input type="text"
+                           name="customer_name"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Phone Number</label>
+
+                    <input type="tel"
+                           name="phone"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Address</label>
+
+                    <textarea name="address"
+                              required></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>City</label>
+
+                    <input type="text"
+                           name="city"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>PIN Code</label>
+
+                    <input type="text"
+                           name="pincode"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Payment Method</label>
+
+                    <select name="payment_method" required>
+
+                        <option value="cod">
+                            Cash on Delivery
+                        </option>
+
+                        <option value="online">
+                            Online Payment
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Gift Message (Optional)</label>
+
+                    <textarea name="gift_message"></textarea>
+
+                </div>
+
+                <button type="submit" class="place-order">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    Place Order
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- ORDER SUMMARY -->
+
+        <div class="checkout-card">
+
+            <h2>Order Summary</h2>
+
+            {% for item in cart_products %}
+
+            <div class="summary-row">
+
+                <span>
+                    {{ item.product.name }}
+                    × {{ item.quantity }}
+                </span>
+
+                <strong>
+                    ₹{{ item.subtotal }}
+                </strong>
+
+            </div>
+
+            {% endfor %}
+
+            <hr>
+
+            <div class="summary-row">
+
+                <span>Subtotal</span>
+
+                <strong>
+                    ₹{{ subtotal }}
+                </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Delivery</span>
+
+                <strong>
+                    ₹{{ delivery_charge }}
+                </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Packaging</span>
+
+                <strong>
+                    ₹{{ packaging_charge }}
+                </strong>
+
+            </div>
+
+            <div class="total-row">
+
+                <span>Total</span>
+
+                <strong>
+                    ₹{{ total }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+{% if razorpay_order_id %}
+<script>
+(function () {
+    const options = {
+        key: "{{ razorpay_key_id|escapejs }}",
+        amount: "{{ payment_amount }}",
+        currency: "INR",
+        name: "CakeStory",
+        description: "Cake order payment",
+        order_id: "{{ razorpay_order_id|escapejs }}",
+
+        prefill: {
+            name: "{{ customer_name|default:''|escapejs }}",
+            contact: "{{ phone|default:''|escapejs }}"
+        },
+
+        theme: {
+            color: "#f23668"
+        },
+
+        handler: async function (response) {
+            const formData = new FormData();
+
+            formData.append(
+                "razorpay_order_id",
+                response.razorpay_order_id
+            );
+            formData.append(
+                "razorpay_payment_id",
+                response.razorpay_payment_id
+            );
+            formData.append(
+                "razorpay_signature",
+                response.razorpay_signature
+            );
+
+            const csrfToken = document.querySelector(
+                '[name="csrfmiddlewaretoken"]'
+            ).value;
+
+            try {
+                const result = await fetch(
+                    "{% url 'verify_razorpay_payment' %}",
+                    {
+                        method: "POST",
+                        headers: {
+                            "X-CSRFToken": csrfToken
+                        },
+                        body: formData,
+                        credentials: "same-origin"
+                    }
+                );
+
+                const data = await result.json();
+
+                if (result.ok && data.success) {
+                    window.location.href = data.redirect_url;
+                } else {
+                    alert(
+                        data.message ||
+                        "Payment verification failed. Please contact support."
+                    );
+                }
+            } catch (error) {
+                alert(
+                    "Verification response could not be received. " +
+                    "Please check your order status before retrying."
+                );
+            }
+        },
+
+        modal: {
+            ondismiss: function () {
+                console.log(
+                    "Payment popup closed. Your cart has been preserved."
+                );
+            }
+        }
+    };
+
+    const rzp = new Razorpay(options);
+
+rzp.on("payment.failed", function (response) {
+    console.error(
+        "Razorpay failure details:",
+        JSON.stringify(response.error, null, 2)
+    );
+
+    alert(
+        "Source: " + (response.error.source || "N/A") +
+        "\nStep: " + (response.error.step || "N/A") +
+        "\nReason: " + (response.error.reason || "N/A") +
+        "\nDescription: " +
+        (response.error.description || "N/A")
+    );
+});
+
+    rzp.open();
+})();
+</script>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+{% endblock %}

@@ -1,0 +1,363 @@
+/* =========================================
+   PROFILE DETAILS PAGE
+========================================= */
+
+.profile-details-page {
+    min-height: calc(100vh - 90px);
+    padding: 55px 20px 80px;
+    background: #fffaf7;
+}
+
+.profile-details-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.profile-details-header {
+    margin-bottom: 30px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #8b4b55;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 22px;
+
+    transition: 0.2s ease;
+}
+
+.back-link:hover {
+    color: #6f3741;
+}
+
+.details-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.details-title-icon {
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f7e4e6;
+    color: #8b4b55;
+
+    border-radius: 14px;
+
+    font-size: 22px;
+}
+
+.details-title h1 {
+    margin: 0 0 5px;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 30px;
+    color: #33272a;
+}
+
+.details-title p {
+    margin: 0;
+
+    color: #8a7b7e;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.profile-details-card {
+    background: #ffffff;
+
+    border: 1px solid #eee2df;
+
+    border-radius: 18px;
+
+    padding: 35px;
+
+    box-shadow: 0 8px 30px rgba(75, 45, 50, 0.06);
+}
+
+
+/* =========================================
+   FORM GROUP
+========================================= */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #3d3033;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper > i {
+    position: absolute;
+
+    left: 16px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #a47b82;
+
+    font-size: 15px;
+
+    pointer-events: none;
+}
+
+.input-wrapper input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    height: 50px;
+
+    padding: 0 16px 0 46px;
+
+    border: 1px solid #e3d7d4;
+
+    border-radius: 11px;
+
+    background: #fff;
+
+    color: #33272a;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+.input-wrapper input:focus {
+    border-color: #b86b77;
+
+    box-shadow: 0 0 0 3px rgba(184, 107, 119, 0.10);
+}
+
+.input-wrapper input::placeholder {
+    color: #b5a7a9;
+}
+
+
+/* READ ONLY EMAIL */
+
+.input-wrapper input[readonly] {
+    background: #f8f5f4;
+    color: #75686a;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   FIELD NOTE
+========================================= */
+
+.field-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-top: 8px;
+
+    color: #9a8c8e;
+
+    font-size: 12px;
+}
+
+.field-note i {
+    font-size: 11px;
+}
+
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 32px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid #eee5e2;
+}
+
+.cancel-btn,
+.save-btn {
+    min-width: 125px;
+
+    height: 46px;
+
+    padding: 0 20px;
+
+    border-radius: 10px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    box-sizing: border-box;
+
+    transition: 0.2s ease;
+}
+
+.cancel-btn {
+    border: 1px solid #ded2cf;
+
+    background: #ffffff;
+
+    color: #6e6063;
+}
+
+.cancel-btn:hover {
+    background: #f8f3f1;
+}
+
+.save-btn {
+    border: none;
+
+    background: #8b4b55;
+
+    color: #ffffff;
+}
+
+.save-btn:hover {
+    background: #743b45;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 5px 15px rgba(139, 75, 85, 0.20);
+}
+
+
+/* =========================================
+   INFO BOX
+========================================= */
+
+.profile-details-info {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    margin-top: 20px;
+
+    padding: 18px 20px;
+
+    background: #fff5f2;
+
+    border: 1px solid #f0dfda;
+
+    border-radius: 14px;
+}
+
+.profile-details-info > i {
+    margin-top: 2px;
+
+    color: #8b4b55;
+
+    font-size: 18px;
+}
+
+.profile-details-info strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #4a393c;
+
+    font-size: 13px;
+}
+
+.profile-details-info p {
+    margin: 0;
+
+    color: #8d7d80;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .profile-details-page {
+        padding: 35px 15px 60px;
+    }
+
+    .details-title h1 {
+        font-size: 25px;
+    }
+
+    .profile-details-card {
+        padding: 24px 20px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-btn,
+    .save-btn {
+        width: 100%;
+    }
+
+}

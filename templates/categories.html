@@ -1,0 +1,646 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CakeStory - Categories{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/categories.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- =====================================================
+     MOBILE SIDEBAR
+===================================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+    <button class="close-sidebar"
+            id="closeSidebar"
+            type="button"
+            aria-label="Close Menu">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+    <div class="sidebar-logo">
+
+        <i class="fa-solid fa-cake-candles"></i>
+
+        <span>
+            CakeStory
+        </span>
+
+    </div>
+
+    <nav class="sidebar-menu">
+
+        <a href="{% url 'home' %}">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="{% url 'categories' %}" class="active">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Categories</span>
+        </a>
+
+        <a href="{% url 'order' %}">
+            <i class="fa-solid fa-box"></i>
+            <span>My Orders</span>
+        </a>
+
+        <a href="{% url 'cart' %}">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>My Cart</span>
+        </a>
+
+        <a href="{% url 'profile' %}">
+            <i class="fa-solid fa-user"></i>
+            <span>My Account</span>
+        </a>
+
+        <a href="{% url 'about' %}">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>About Us</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="{% url 'settings' %}">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+        </a>
+
+        <a href="{% url 'login' %}" class="logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+
+    </div>
+
+</aside>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-small">
+            OUR COLLECTION
+        </span>
+
+        <h1>
+            Categories
+            <span>♡</span>
+        </h1>
+
+        <p>
+            Explore our wide range of delicious cakes
+            for every special moment.
+        </p>
+
+        <div class="hero-breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <i class="fa-solid fa-angle-right"></i>
+            <span>Categories</span>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="{% static 'images/main image3.jpeg' %}"
+             alt="Beautiful Cake">
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="main-container">
+
+    <!-- =================================================
+         CATEGORY SIDEBAR
+    ================================================= -->
+
+    <aside class="category-sidebar">
+
+        <h3>
+            All Categories
+        </h3>
+
+        <a href="#" class="category-link active">
+
+            <span>All Cakes</span>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </a>
+
+        <a href="{% url 'birthday_cakes' %}" class="category-link">
+
+            <span>Birthday Cakes</span>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </a>
+
+        <a href="{% url 'anniversary_cakes' %}" class="category-link">
+
+            <span>Anniversary Cakes</span>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </a>
+
+        <a href="{% url 'chocolate_cakes' %}" class="category-link">
+
+            <span>Chocolate Cakes</span>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </a>
+
+        <a href="{% url 'photo_cake' %}" class="category-link">
+
+            <span>Photo Cakes</span>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </a>
+
+        <a href="{% url 'cup_cakes' %}" class="category-link">
+
+            <span>Cup Cakes</span>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </a>
+
+        <a href="{% url 'pastries' %}" class="category-link">
+
+            <span>Pastries</span>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </a>
+
+        <a href="{% url 'vanilla_cakes' %}" class="category-link">
+
+            <span>Vanilla Cakes</span>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </a>
+
+        <a href="{% url 'theme_cake' %}" class="category-link">
+
+            <span>Theme Cakes</span>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </a>
+
+        <!-- CUSTOM CAKE -->
+
+        <div class="custom-box">
+
+            <div class="gift-icon">
+
+                <i class="fa-solid fa-gift"></i>
+
+            </div>
+
+            <div>
+
+                <p>
+                    Can't find what you're
+                    <br>
+                    looking for?
+                </p>
+
+                <a href="custom-cake.html">
+                    Custom Cake
+                </a>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- =================================================
+         CATEGORY CONTENT
+    ================================================= -->
+
+    <section class="categories-content">
+
+        <!-- CONTENT TOP -->
+
+        <div class="content-top">
+
+            <p>
+                Showing
+                <strong>1–8</strong>
+                of 8 categories
+            </p>
+
+            <div class="sorting">
+
+                <button class="sort-button">
+
+                    Sort by: Popularity
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+                <button class="view-button active"
+                        type="button">
+
+                    <i class="fa-solid fa-grip"></i>
+
+                </button>
+
+                <button class="view-button"
+                        type="button">
+
+                    <i class="fa-solid fa-list"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- =================================================
+             CATEGORY GRID
+        ================================================= -->
+
+        <div class="category-grid">
+
+            <!-- CARD 1 -->
+
+            <div class="category-card">
+
+                <div class="card-image">
+
+                    <img src="{% static 'images/hbd1.jpeg' %}"
+                         alt="Birthday Cakes">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-cake-candles"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>
+                        Birthday Cakes
+                    </h3>
+
+                    <p>
+                        Fresh & delicious
+                    </p>
+
+                    <a href="{% url 'birthday_cakes' %}">
+                        Explore
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 2 -->
+
+            <div class="category-card">
+
+                <div class="card-image">
+
+                    <img src="{% static 'images/anni1.jpeg' %}"
+                         alt="Anniversary Cakes">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-heart"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>
+                        Anniversary Cakes
+                    </h3>
+
+                    <p>
+                        Made for your love
+                    </p>
+
+                    <a href="{% url 'anniversary_cakes' %}">
+                        Explore
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 3 -->
+
+            <div class="category-card">
+
+                <div class="card-image">
+
+                    <img src="{% static 'images/choco1.jpeg' %}"
+                         alt="Chocolate Cakes">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-cubes-stacked"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>
+                        Chocolate Cakes
+                    </h3>
+
+                    <p>
+                        Rich & chocolatey
+                    </p>
+
+                    <a href="{% url 'chocolate_cakes' %}">
+                        Explore
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 4 -->
+
+            <div class="category-card">
+
+                <div class="card-image">
+
+                    <img src="{% static 'images/photo.jpeg' %}"
+                         alt="Photo Cakes">
+
+                    <div class="card-icon">
+
+                        <i class="fa-regular fa-image"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>
+                        Photo Cakes
+                    </h3>
+
+                    <p>
+                        Your memories on cake
+                    </p>
+
+                    <a href="{% url 'photo_cake' %}">
+                        Explore
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 5 -->
+
+            <div class="category-card">
+
+                <div class="card-image">
+
+                    <img src="{% static 'images/cup1.jpeg' %}"
+                         alt="Cup Cakes">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-cookie-bite"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>
+                        Cup Cakes
+                    </h3>
+
+                    <p>
+                        Tiny bites of happiness
+                    </p>
+
+                    <a href="{% url 'cup_cakes' %}">
+                        Explore
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 6 -->
+
+            <div class="category-card">
+
+                <div class="card-image">
+
+                    <img src="{% static 'images/pas3.jpeg' %}"
+                         alt="Pastries">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-bread-slice"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>
+                        Pastries
+                    </h3>
+
+                    <p>
+                        Soft & creamy treats
+                    </p>
+
+                    <a href="{% url 'pastries' %}">
+                        Explore
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 7 -->
+
+            <div class="category-card">
+
+                <div class="card-image">
+
+                    <img src="{% static 'images/van10.jpeg' %}"
+                         alt="Vanilla Cakes">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-star"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>
+                        Vanilla Cakes
+                    </h3>
+
+                    <p>
+                        Classic & delicious
+                    </p>
+
+                    <a href="{% url 'vanilla_cakes' %}">
+                        Explore
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 8 -->
+
+            <div class="category-card">
+
+                <div class="card-image">
+
+                    <img src="{% static 'images/th1.jpeg' %}"
+                         alt="Theme Cakes">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="card-info">
+
+                    <h3>
+                        Theme Cakes
+                    </h3>
+
+                    <p>
+                        Designed for your dreams
+                    </p>
+
+                    <a href="{% url 'theme_cake' %}">
+                        Explore
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section class="features">
+
+    <div class="feature">
+
+        <i class="fa-solid fa-truck"></i>
+
+        <div>
+            <h4>Free Delivery</h4>
+            <p>On orders above ₹599</p>
+        </div>
+
+    </div>
+
+    <div class="feature">
+
+        <i class="fa-regular fa-credit-card"></i>
+
+        <div>
+            <h4>Secure Payment</h4>
+            <p>100% safe & secure</p>
+        </div>
+
+    </div>
+
+    <div class="feature">
+
+        <i class="fa-regular fa-star"></i>
+
+        <div>
+            <h4>Premium Quality</h4>
+            <p>Fresh & best ingredients</p>
+        </div>
+
+    </div>
+
+    <div class="feature">
+
+        <i class="fa-solid fa-headset"></i>
+
+        <div>
+            <h4>24/7 Support</h4>
+            <p>We're here for you</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+{% endblock %}

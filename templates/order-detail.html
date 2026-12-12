@@ -1,0 +1,297 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CakeStory - Order Details{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/order-detail.css' %}">
+    <link rel="stylesheet" href="{% static 'css/order.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- MAIN -->
+
+<main class="detail-container">
+
+    <div class="detail-header">
+
+        <div>
+            <h2>Order Details</h2>
+
+            <p>
+                Order #ORD{{ order.id }}
+            </p>
+        </div>
+
+        <a href="{% url 'order' %}" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Orders
+        </a>
+
+    </div>
+
+    <!-- ORDER INFORMATION -->
+
+    <div class="detail-card">
+
+        <div class="order-top">
+
+            <div>
+
+                <h3>
+                    Order #ORD{{ order.id }}
+                </h3>
+
+                <p>
+                    Placed on
+                    {{ order.created_at|date:"M d, Y" }}
+                    at
+                    {{ order.created_at|date:"h:i A" }}
+                </p>
+
+            </div>
+
+            {% if order.status == 'delivered' %}
+
+                <span class="status delivered">
+                    <i class="fa-regular fa-circle-check"></i>
+                    Delivered
+                </span>
+
+            {% elif order.status == 'shipped' %}
+
+                <span class="status shipped">
+                    <i class="fa-solid fa-truck"></i>
+                    Shipped
+                </span>
+
+            {% elif order.status == 'cancelled' %}
+
+                <span class="status cancelled">
+                    <i class="fa-solid fa-xmark"></i>
+                    Cancelled
+                </span>
+
+            {% else %}
+
+                <span class="status processing">
+                    <i class="fa-regular fa-clock"></i>
+                    Processing
+                </span>
+
+            {% endif %}
+            {% if order.status == 'processing' %}
+
+                <form method="POST"
+                  action="{% url 'cancel_order' order.id %}"
+                  onsubmit="return confirm('Are you sure you want to cancel this order?');">
+
+                {% csrf_token %}
+
+                   <button type="submit"
+                       style="
+                        margin-top: 20px;
+                        padding: 12px 20px;
+                        border: none;
+                        border-radius: 8px;
+                        background: #dc2626;
+                        color: white;
+                        font-weight: 600;
+                        cursor: pointer;
+                       ">
+
+                   <i class="fa-solid fa-xmark"></i>
+                       Cancel Order
+
+                   </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- PRODUCTS -->
+
+    <div class="detail-card">
+
+        <h3>
+            <i class="fa-solid fa-cake-candles"></i>
+            Ordered Items
+        </h3>
+
+        {% for item in order.items.all %}
+
+        <div class="product-row">
+
+            <div>
+
+                <div class="product-name">
+                    {{ item.product_name }}
+                </div>
+
+                <div class="product-quantity">
+                    ₹{{ item.price }} × {{ item.quantity }}
+                </div>
+
+            </div>
+
+            <div class="product-price">
+                ₹{{ item.subtotal }}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- CUSTOMER DETAILS -->
+
+    <div class="detail-card">
+
+        <h3>
+            <i class="fa-solid fa-location-dot"></i>
+            Delivery Details
+        </h3>
+
+        <div class="customer-grid">
+
+            <div class="info-box">
+
+                <span>Name</span>
+
+                <strong>
+                    {{ order.customer_name }}
+                </strong>
+
+            </div>
+
+            <div class="info-box">
+
+                <span>Phone</span>
+
+                <strong>
+                    {{ order.phone }}
+                </strong>
+
+            </div>
+
+            <div class="info-box">
+
+                <span>Address</span>
+
+                <strong>
+                    {{ order.address }}
+                </strong>
+
+            </div>
+
+            <div class="info-box">
+
+                <span>City</span>
+
+                <strong>
+                    {{ order.city }}
+                </strong>
+
+            </div>
+
+            <div class="info-box">
+
+                <span>Pincode</span>
+
+                <strong>
+                    {{ order.pincode }}
+                </strong>
+
+            </div>
+
+            <div class="info-box">
+
+                <span>Payment Method</span>
+
+                <strong>
+                    {{ order.get_payment_method_display }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- GIFT MESSAGE -->
+
+    {% if order.gift_message %}
+
+    <div class="detail-card">
+
+        <h3>
+            <i class="fa-solid fa-gift"></i>
+            Gift Message
+        </h3>
+
+        <div class="gift-message">
+            {{ order.gift_message }}
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <!-- PRICE SUMMARY -->
+
+    <div class="detail-card">
+
+        <h3>
+            <i class="fa-solid fa-receipt"></i>
+            Price Summary
+        </h3>
+
+        <div class="summary-row">
+
+            <span>Subtotal</span>
+
+            <strong>
+                ₹{{ order.subtotal }}
+            </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+            <span>Delivery Charge</span>
+
+            <strong>
+                ₹{{ order.delivery_charge }}
+            </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+            <span>Packaging Charge</span>
+
+            <strong>
+                ₹{{ order.packaging_charge }}
+            </strong>
+
+        </div>
+
+        <div class="summary-row total">
+
+            <span>Total</span>
+
+            <strong>
+                ₹{{ order.total }}
+            </strong>
+
+        </div>
+
+    </div>
+
+</main>
+{% endblock %}

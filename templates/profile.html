@@ -1,0 +1,451 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CakeStory - My Account{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profile-sidebar.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-container">
+
+    <!-- ================= LEFT SIDEBAR ================= -->
+
+    <aside class="profile-sidebar">
+
+        <!-- USER -->
+
+        <div class="sidebar-user">
+
+            <div class="user-icon">
+                <i class="fa-regular fa-user"></i>
+            </div>
+
+            <div>
+                <h3>{{ request.user.get_full_name}}</h3>
+                <p>{{ request.user.email }}</p>
+            </div>
+
+        </div>
+
+        <!-- MENU -->
+
+       <div class="side-menu">
+
+    <!-- MY ACCOUNT -->
+    <a href="{% url 'profile' %}" class="active">
+        <i class="fa-regular fa-user"></i>
+        <span>My Account</span>
+    </a>
+
+    <!-- ORDERS -->
+    <a href="{% url 'order' %}">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Orders</span>
+    </a>
+
+    <!-- ADDRESSES -->
+    <a href="{% url 'addresses' %}">
+        <i class="fa-regular fa-compass"></i>
+        <span>Addresses</span>
+    </a>
+
+    <!-- WISHLIST -->
+    <a href="{% url 'wishlist' %}">
+        <i class="fa-regular fa-heart"></i>
+        <span>Wishlist</span>
+    </a>
+
+    <!-- REVIEWS -->
+    <a href="{% url 'reviews' %}">
+        <i class="fa-regular fa-star"></i>
+        <span>Reviews</span>
+    </a>
+
+    <!-- SETTINGS -->
+    <a href="{% url 'settings' %}">
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+    </a>
+
+</div>
+
+<!-- LOGOUT -->
+
+<a href="{% url 'logout' %}" class="logout">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    <span>Logout</span>
+</a>
+
+    </aside>
+
+    <!-- ================= CENTER CONTENT ================= -->
+
+    <section class="content">
+
+        <!-- PAGE TITLE -->
+
+        <div class="page-heading">
+            <h2>
+                My Account
+                <span>♡</span>
+            </h2>
+
+            <p>Manage your profile, orders and more</p>
+        </div>
+
+        <!-- ================= WELCOME CARD ================= -->
+
+        <div class="welcome-card">
+
+            <div class="profile-cake">
+
+                <img
+                    src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80"
+                    alt="Cake">
+
+                <button class="camera" type="button">
+                    <i class="fa-solid fa-camera"></i>
+                </button>
+
+            </div>
+
+            <div class="welcome-info">
+
+                <h3>Hello, {{ request.user.get_full_name }}!</h3>
+
+                <p>
+                    Welcome back! Here's what's happening with your account.
+                </p>
+
+                <div class="statistics">
+
+                    <div class="stat">
+                        <i class="fa-solid fa-bag-shopping"></i>
+
+                        <div>
+                            <strong>{{ orders_count }}</strong>
+                            <small>Orders</small>
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <i class="fa-regular fa-heart"></i>
+
+                        <div>
+                            <strong>{{ wishlist_count }}</strong>
+                            <small>Wishlist</small>
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <i class="fa-regular fa-star"></i>
+
+                        <div>
+                            <strong>{{ reviews_count }}</strong>
+                            <small>Reviews</small>
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <div>
+                            <strong>{{ addresses_count }}</strong>
+                            <small>Addresses</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= RECENT ORDERS ================= -->
+
+        <div class="orders-card">
+
+            <div class="section-title">
+                <h3>Recent Orders</h3>
+                <a href="{% url 'order' %}">View All Orders</a>
+            </div>
+
+            {% for order in recent_orders %}
+
+    {% with item=order.items.all.0 %}
+
+    <div class="order-item">
+
+        <div class="order-image">
+
+            {% if item.product and item.product.image %}
+
+                <img
+                    src="{% static 'images/' %}{{ item.product.image }}"
+                    alt="{{ item.product_name }}">
+
+            {% else %}
+
+                <img
+                    src="{% static 'images/image4.jpeg' %}"
+                    alt="{{ item.product_name }}">
+
+            {% endif %}
+
+        </div>
+
+        <div class="order-info">
+
+            <h4>{{ item.product_name }}</h4>
+
+            <p>
+                Order #{{ order.id }}
+            </p>
+
+            <small>
+                {{ order.get_status_display }}
+            </small>
+
+        </div>
+
+        <strong class="order-price">
+            ₹{{ order.total }}
+        </strong>
+
+    </div>
+
+    {% endwith %}
+
+{% empty %}
+
+    <div class="order-item">
+
+        <div class="order-info">
+
+            <h4>No orders yet</h4>
+
+            <p>Your recent orders will appear here.</p>
+
+        </div>
+
+    </div>
+
+{% endfor %}
+
+        </div>
+
+        <!-- ================= WISHLIST ================= -->
+
+<div class="wishlist-card">
+
+    <div class="section-title">
+        <h3>Wishlist</h3>
+        <a href="{% url 'wishlist' %}">View Wishlist</a>
+    </div>
+
+    <div class="wishlist">
+
+        {% for item in wishlist_items %}
+
+            <div class="wishlist-item">
+
+                <img
+                    src="{% static 'images/' %}{{ item.product.image }}"
+                    alt="{{ item.product.name }}"
+                >
+
+                <a
+                    href="{% url 'remove_from_wishlist' item.product.id %}"
+                    class="wishlist-remove"
+                    title="Remove from Wishlist"
+                >
+                    <i class="fa-solid fa-heart"></i>
+                </a>
+
+                <div class="wishlist-info">
+
+                    <h4>{{ item.product.name }}</h4>
+
+                    <strong>₹{{ item.product.price }}</strong>
+
+                </div>
+
+                <div class="wishlist-actions">
+
+                    <a
+                        href="{% url 'add_to_cart' item.product.id %}"
+                        class="wishlist-cart-btn"
+                    >
+                    <i class="fa-solid fa-cart-plus"></i>
+                        Add to Cart
+                    </a>
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="wishlist-empty">
+
+                <i class="fa-regular fa-heart"></i>
+
+                <h4>Your Wishlist is Empty ❤️</h4>
+
+                <p>
+                    Save your favourite cakes here and order them anytime.
+                </p>
+
+                <a href="{% url 'categories' %}">
+                    Explore Cakes
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+    </section>
+
+    <!-- ================= RIGHT COLUMN ================= -->
+
+    <aside class="right-column">
+
+        <!-- PROFILE CARD -->
+
+        <div class="profile-card">
+
+            <div class="profile-cover"></div>
+
+            <div class="profile-picture">
+
+                <img
+                    src=""
+                    alt="Profile">
+
+                <button type="button">
+                    <i class="fa-solid fa-camera"></i>
+                </button>
+
+            </div>
+
+            <h2>{{request.user.get_full_name}}</h2>
+
+            <p>{{request.user.email}}</p>
+
+            <p>{{profile.phone}}</p>
+
+            <p class="location">
+                <i class="fa-solid fa-location-dot"></i>
+                Siliguri, West Bengal, India
+            </p>
+
+            <a href="{% url 'profile_details' %}" class="edit-profile">
+    Edit Profile
+</a>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="quick-card">
+
+            <h3>Quick Actions</h3>
+
+            <a href="{% url 'profile_details' %}" class="quick-item">
+                <i class="fa-regular fa-user"></i>
+                <span>Update Profile</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <a href="{% url 'addresses' %}" class="quick-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Manage Addresses</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <a href="{% url 'settings' %}" class="quick-item">
+                <i class="fa-solid fa-key"></i>
+                <span>Change Password</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+        </div>
+
+        <!-- REWARD CARD -->
+
+        <div class="reward-card">
+
+            <div class="reward-text">
+
+                <h3>Love Rewards? 🎂</h3>
+
+                <p>
+                    Earn points on every order and unlock exclusive discounts!
+                </p>
+
+                <button type="button">
+                    View Rewards
+                </button>
+
+            </div>
+
+            <img
+                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80"
+                alt="Rewards Cake">
+
+        </div>
+
+    </aside>
+
+</main>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <div class="feature">
+        <i class="fa-solid fa-truck"></i>
+
+        <div>
+            <h4>Free Delivery</h4>
+            <p>On orders above ₹599</p>
+        </div>
+    </div>
+
+    <div class="feature">
+        <i class="fa-regular fa-credit-card"></i>
+
+        <div>
+            <h4>Secure Payment</h4>
+            <p>100% safe & secure</p>
+        </div>
+    </div>
+
+    <div class="feature">
+        <i class="fa-regular fa-star"></i>
+
+        <div>
+            <h4>Premium Quality</h4>
+            <p>Fresh & best ingredients</p>
+        </div>
+    </div>
+
+    <div class="feature">
+        <i class="fa-solid fa-headset"></i>
+
+        <div>
+            <h4>24/7 Support</h4>
+            <p>We're here for you</p>
+        </div>
+    </div>
+
+</section>
+{% endblock %}

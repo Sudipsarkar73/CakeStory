@@ -1,0 +1,330 @@
+/* =========================================
+   SETTINGS PAGE
+========================================= */
+
+.settings-page {
+    min-height: calc(100vh - 90px);
+    padding: 55px 20px 80px;
+    background: #fffaf7;
+}
+
+.settings-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.settings-header {
+    margin-bottom: 30px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #8b4b55;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 22px;
+
+    transition: 0.2s ease;
+}
+
+.back-link:hover {
+    color: #6f3741;
+}
+
+.settings-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.settings-title-icon {
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f7e4e6;
+    color: #8b4b55;
+
+    border-radius: 14px;
+
+    font-size: 21px;
+}
+
+.settings-title h1 {
+    margin: 0 0 5px;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 30px;
+    color: #33272a;
+}
+
+.settings-title p {
+    margin: 0;
+
+    color: #8a7b7e;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.settings-card {
+    background: #ffffff;
+
+    border: 1px solid #eee2df;
+
+    border-radius: 18px;
+
+    padding: 10px 30px;
+
+    box-shadow: 0 8px 30px rgba(75, 45, 50, 0.06);
+}
+
+
+/* =========================================
+   SETTINGS SECTION
+========================================= */
+
+.settings-section {
+    padding: 25px 0;
+
+    border-bottom: 1px solid #eee5e2;
+}
+
+.settings-section:last-child {
+    border-bottom: none;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-bottom: 17px;
+}
+
+.section-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #faf0ee;
+    color: #8b4b55;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+}
+
+.section-heading h2 {
+    margin: 0 0 3px;
+
+    color: #3d3033;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.section-heading p {
+    margin: 0;
+
+    color: #9a8c8e;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   SETTING ITEM
+========================================= */
+
+.settings-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px 14px;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.settings-item:hover {
+    background: #fff7f5;
+}
+
+.item-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f8f3f1;
+    color: #8b4b55;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+}
+
+.item-content {
+    flex: 1;
+}
+
+.item-content strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #3d3033;
+
+    font-size: 14px;
+}
+
+.item-content span {
+    display: block;
+
+    color: #9a8c8e;
+
+    font-size: 12px;
+}
+
+.item-arrow {
+    color: #b2a3a5;
+
+    font-size: 12px;
+
+    transition: 0.2s ease;
+}
+
+.settings-item:hover .item-arrow {
+    color: #8b4b55;
+
+    transform: translateX(3px);
+}
+
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+.logout-item .item-icon {
+    background: #fff1f0;
+    color: #a94b4b;
+}
+
+.logout-item:hover {
+    background: #fff6f5;
+}
+
+.logout-item .item-content strong {
+    color: #9a4141;
+}
+
+
+/* =========================================
+   INFO BOX
+========================================= */
+
+.settings-info {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    margin-top: 20px;
+
+    padding: 18px 20px;
+
+    background: #fff5f2;
+
+    border: 1px solid #f0dfda;
+
+    border-radius: 14px;
+}
+
+.settings-info > i {
+    margin-top: 2px;
+
+    color: #8b4b55;
+
+    font-size: 18px;
+}
+
+.settings-info strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #4a393c;
+
+    font-size: 13px;
+}
+
+.settings-info p {
+    margin: 0;
+
+    color: #8d7d80;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .settings-page {
+        padding: 35px 15px 60px;
+    }
+
+    .settings-title h1 {
+        font-size: 25px;
+    }
+
+    .settings-card {
+        padding: 5px 18px;
+    }
+
+    .settings-item {
+        padding: 14px 8px;
+    }
+
+    .item-content span {
+        line-height: 1.4;
+    }
+
+}

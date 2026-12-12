@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About CakeStory{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<!-- ================= ABOUT US ================= -->
+
+<section class="site-section site-about"
+         id="about">
+
+    <div class="site-about-inner">
+
+        <div class="site-title">
+
+            <h2>
+                About <span>CakeStory</span>
+            </h2>
+
+            <div class="site-rule">
+                ♡ ───── ♡
+            </div>
+
+            <p>
+                From classic chocolate to designer dream cakes,
+                we bake happiness into every celebration —
+                made fresh, with love.
+            </p>
+
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-text">
+
+                <h3>
+                    A Story Baked With Love
+                </h3>
+
+                <p>
+                    CakeStory began with a simple belief —
+                    every moment deserves a little sweetness.
+                    Today we craft hundreds of cakes each week,
+                    using only the freshest ingredients and a whole lot of heart.
+                </p>
+
+                <p>
+                    Whether it's a birthday, a wedding, or just a Tuesday,
+                    our bakers pour passion into every layer so that each bite
+                    tells a story.
+                </p>
+
+                <div class="about-points">
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        100% Fresh Ingredients
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        Custom Cake Designs
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        Same-Day Delivery
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        Eggless Options
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="about-visual">
+
+                <img src="{% static 'images/main image3.jpeg' %}"
+                     alt="About CakeStory">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="footer-features">
+
+    <div class="footer-item">
+
+        <i class="fa-solid fa-truck"></i>
+
+        <div>
+
+            <h3>
+                Free Delivery
+            </h3>
+
+            <p>
+                On orders above ₹599
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-item">
+
+        <i class="fa-solid fa-wallet"></i>
+
+        <div>
+
+            <h3>
+                Secure Payment
+            </h3>
+
+            <p>
+                100% safe &amp; secure
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-item">
+
+        <i class="fa-solid fa-gift"></i>
+
+        <div>
+
+            <h3>
+                Premium Quality
+            </h3>
+
+            <p>
+                Fresh &amp; best ingredients
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-item">
+
+        <i class="fa-solid fa-headset"></i>
+
+        <div>
+
+            <h3>
+                24/7 Support
+            </h3>
+
+            <p>
+                We're here for you
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

@@ -1,0 +1,365 @@
+/* =========================================================
+   CAKESTORY — ADDRESSES PAGE
+   Header/sidebar are shared with the Profile page.
+========================================================= */
+
+.addresses-page {
+    width: 100%;
+    min-height: calc(100vh - 120px);
+    background: #fff8f5;
+}
+
+.addresses-container {
+    width: min(1400px, 92%);
+    margin: 40px auto 70px;
+
+    display: grid;
+    grid-template-columns: 295px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.addresses-content {
+    min-width: 0;
+    width: 100%;
+}
+
+.addresses-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 24px;
+}
+
+.addresses-header h1 {
+    margin: 0 0 5px;
+
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    line-height: 1.2;
+    color: #5d302a;
+}
+
+.addresses-header p {
+    margin: 0;
+    color: #927a74;
+    font-size: 13px;
+}
+
+.add-address-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 42px;
+    padding: 0 17px;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: linear-gradient(90deg, #ef637d, #e84c6c);
+    color: #fff;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    box-shadow: 0 7px 18px rgba(232, 76, 108, 0.18);
+    transition: 0.25s ease;
+}
+
+.add-address-btn:hover {
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(232, 76, 108, 0.25);
+}
+
+
+/* =========================================================
+   ADDRESS CARDS
+========================================================= */
+
+.addresses-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.address-card {
+    min-width: 0;
+
+    background: #fff;
+    border: 1px solid #f0ded8;
+    border-radius: 16px;
+
+    padding: 21px 20px;
+
+    box-shadow: 0 8px 24px rgba(98, 53, 43, 0.05);
+}
+
+.address-card.default-address {
+    border-color: #edc9c2;
+    box-shadow: 0 9px 26px rgba(198, 102, 94, 0.08);
+}
+
+.address-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+
+    border-bottom: 1px solid #f1e4e0;
+}
+
+.address-title {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.address-title > i {
+    color: #d56867;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.address-title h3 {
+    margin: 0;
+
+    color: #4e322d;
+    font-family: "DM Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.default-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    flex-shrink: 0;
+
+    padding: 5px 9px;
+    border-radius: 999px;
+
+    background: #fff0ed;
+    color: #c65d58;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.address-details {
+    color: #66504b;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.address-details p {
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.address-details p i {
+    width: 18px;
+    margin-right: 4px;
+    color: #d56a67;
+    text-align: center;
+}
+
+
+/* =========================================================
+   CARD ACTIONS
+========================================================= */
+
+.address-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 18px;
+    padding-top: 15px;
+
+    border-top: 1px solid #eee5e2;
+}
+
+.address-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-height: 34px;
+    padding: 0 11px;
+
+    border-radius: 7px;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.address-btn:hover {
+    transform: translateY(-1px);
+}
+
+.default-btn {
+    background: #fff0ed;
+    color: #d45c58;
+}
+
+.default-btn:hover {
+    color: #c54f4b;
+}
+
+.edit-btn {
+    background: #f4f2f1;
+    color: #5e514d;
+}
+
+.edit-btn:hover {
+    color: #3f3431;
+}
+
+.delete-btn {
+    background: #fff0f0;
+    color: #d9534f;
+}
+
+.delete-btn:hover {
+    color: #c43f3a;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-address {
+    width: 100%;
+    min-height: 330px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background: #fff;
+    border: 1px solid #f0ded8;
+    border-radius: 16px;
+
+    padding: 45px 20px;
+
+    box-shadow: 0 8px 24px rgba(98, 53, 43, 0.05);
+}
+
+.empty-address-icon {
+    width: 68px;
+    height: 68px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 17px;
+
+    border-radius: 50%;
+
+    background: #fff0ed;
+    color: #e85d75;
+
+    font-size: 27px;
+}
+
+.empty-address h2 {
+    margin: 0 0 8px;
+
+    color: #4a302b;
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+}
+
+.empty-address p {
+    margin: 0 0 22px;
+
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+    .addresses-container {
+        width: 92%;
+        grid-template-columns: 295px minmax(0, 1fr);
+    }
+
+    .addresses-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .addresses-container {
+        width: 92%;
+        grid-template-columns: 1fr;
+        margin-top: 30px;
+    }
+
+    .addresses-container > .profile-sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .addresses-container {
+        width: 92%;
+        margin: 25px auto 50px;
+    }
+
+    .addresses-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .addresses-header h1 {
+        font-size: 28px;
+    }
+
+    .add-address-btn {
+        width: 100%;
+    }
+
+    .address-card {
+        padding: 18px;
+    }
+
+    .address-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

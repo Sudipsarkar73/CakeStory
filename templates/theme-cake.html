@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CakeStory - Cake Categories{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ctg.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="breadcrumb">
+            Home
+            <span>›</span>
+            <b>Cakes</b>
+        </div>
+
+        <h2>Our Cake Categories</h2>
+
+        <p>
+            Explore our wide range of delicious cakes for every
+            <br>
+            celebration and craving.
+        </p>
+
+    </div>
+
+    <div class="hero-cakes">
+        <img src="{% static 'images/main image3.jpeg' %}"
+        alt="Delicious cakes">
+    </div>
+
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="main-container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="category-sidebar">
+
+        <h3>All Categories</h3>
+
+        <a href="{% url 'categories' %}" class="category-link ">
+            <span>All Cakes</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
+
+        <a href="{% url 'birthday_cakes' %}" class="category-link">
+            <span>Birthday Cakes</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
+
+        <a href="{% url 'anniversary_cakes' %}" class="category-link">
+            <span>Anniversary Cakes</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
+
+        <a href="{% url 'chocolate_cakes' %}" class="category-link">
+            <span>Chocolate Cakes</span>
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <a href="{% url 'photo_cake' %}" class="category-link">
+                <span>Custom Cakes</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <a href="{% url 'cup_cakes' %}" class="category-link">
+                <span>Cup Cakes</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <a href="{% url 'pastries' %}" class="category-link">
+                <span>Pastries</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <a href="{% url 'vanilla_cakes' %}" class="category-link">
+                <span>Vanilla Cakes</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <a href="{% url 'theme_cake' %}" class="category-link active">
+                <span>Theme Cakes</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <!-- CUSTOM CAKE -->
+
+            <div class="custom-box">
+
+                <div class="gift-icon">
+                    <i class="fa-solid fa-gift"></i>
+                </div>
+
+                <div>
+                    <p>Can't find what you're<br>looking for?</p>
+
+                    <button>Custom Cake</button>
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- PRODUCTS -->
+        <section class="products-section">
+
+            <div class="products-header">
+
+                <p>
+                    Showing 1–{{ products|length }} of {{ products|length }} results
+                </p>
+
+                <form method="get">
+                    <select name="sort" onchange="this.form.submit()">
+                        <option value="">Sort By</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </form>
+
+            </div>
+
+            <div class="product-grid">
+                {% for product in products %}
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{% static 'images/' %}{{ product.image }}"
+                        alt="{{ product.name }}">
+
+                        <!-- WISHLIST BUTTON -->
+                        {% if user.is_authenticated %}
+                        {% if product.id in wishlist_product_ids %}
+                        <a href="{% url 'remove_from_wishlist' product.id %}"
+                        class="wishlist-btn active"
+                        title="Remove from Wishlist">
+                        <i class="fa-solid fa-heart"></i>
+                    </a>
+                    {% else %}
+                    <a href="{% url 'add_to_wishlist' product.id %}"
+                    class="wishlist-btn"
+                    title="Add to Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </a>
+                {% endif %}
+                {% else %}
+                <a href="{% url 'login' %}"
+                class="wishlist-btn"
+                title="Login to add Wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </a>
+            {% endif %}
+        </div>
+
+        <div class="product-info">
+            <h3>{{ product.name }}</h3>
+
+            <div class="rating">
+                ★★★★★
+            </div>
+
+            <div class="price">
+                ₹{{ product.price }}
+            </div>
+
+            <button>
+                <a href="{% url 'add_to_cart' product.id %}" class="add-to-cart-btn">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </a>
+            </button>
+        </div>
+    </div>
+
+    {% empty %}
+    <p>No products available in this category.</p>
+    {% endfor %}
+</div>
+
+</section>
+
+</main>
+{% endblock %}

@@ -1,0 +1,471 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CakeStory | Online Cake Shop{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="small-title">
+            FRESHLY BAKED, PURELY DELICIOUS
+        </p>
+
+        <h1>
+            Cakes That<br>
+            Make Moments
+        </h1>
+
+        <div class="sweeter">
+            Sweeter♡
+        </div>
+
+        <p class="hero-description">
+            From classic flavors to designer dreams,<br>
+            we bake happiness for every celebration.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#products"
+               class="btn primary-btn">
+
+                Shop Now
+
+            </a>
+
+            <a href="#categories"
+               class="btn secondary-btn">
+
+                Explore Cakes
+
+            </a>
+
+        </div>
+
+        <div class="hero-features">
+
+            <div>
+
+                <i class="fa-solid fa-seedling"></i>
+
+                <span>
+                    100% Fresh
+                    <small>
+                        Ingredients
+                    </small>
+                </span>
+
+            </div>
+
+            <div>
+
+                <i class="fa-solid fa-truck-fast"></i>
+
+                <span>
+                    Same Day
+                    <small>
+                        Delivery
+                    </small>
+                </span>
+
+            </div>
+
+            <div>
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+                <span>
+                    Secure
+                    <small>
+                        Packaging
+                    </small>
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-images">
+
+        <img src="{% static 'images/main image2.jpeg' %}"
+             class="back-cake"
+             alt="Chocolate Cake">
+
+    </div>
+
+</section>
+
+<!-- ================= CATEGORY ================= -->
+
+<section class="categories"
+         id="categories">
+
+    <div class="section-title">
+
+        <span>♡</span>
+
+        <h2>
+            Shop by Category
+        </h2>
+
+        <span>♡</span>
+
+    </div>
+
+    <div class="category-container">
+
+        <div class="category-card">
+
+            <img src="{% static 'images/hbd1.jpeg' %}"
+                 alt="Birthday Cake">
+
+            <p>
+                <a href="{% url 'birthday_cakes' %}">
+                    Birthday Cakes
+                </a>
+            </p>
+
+        </div>
+
+        <div class="category-card">
+
+            <img src="{% static 'images/anni1.jpeg' %}"
+                 alt="Anniversary Cake">
+
+            <p>
+                <a href="{% url 'anniversary_cakes' %}">
+                    Anniversary Cakes
+                </a>
+            </p>
+
+        </div>
+
+        <div class="category-card">
+
+            <img src="{% static 'images/choco1.jpeg' %}"
+                 alt="Chocolate Cake">
+
+            <p>
+                <a href="{% url 'chocolate_cakes' %}">
+                    Chocolate Cakes
+                </a>
+            </p>
+
+        </div>
+
+        <div class="category-card">
+
+            <img src="{% static 'images/photo.jpeg' %}"
+                 alt="Photo Cake">
+
+            <p>
+                <a href="{% url 'photo_cake' %}">
+                    Photo Cakes
+                </a>
+            </p>
+
+        </div>
+
+        <div class="category-card">
+
+            <img src="{% static 'images/cup1.jpeg' %}"
+                 alt="Cup Cakes">
+
+            <p>
+                <a href="{% url 'cup_cakes' %}">
+                    Cup Cakes
+                </a>
+            </p>
+
+        </div>
+
+        <div class="category-card">
+
+            <img src="{% static 'images/pas12.jpeg' %}"
+                 alt="Pastries">
+
+            <p>
+                <a href="{% url 'pastries' %}">
+                    pastries
+                </a>
+            </p>
+
+        </div>
+
+        <div class="category-card">
+
+            <img src="{% static 'images/van12.jpeg' %}"
+                 alt="Vanilla Cake">
+
+            <p>
+                <a href="{% url 'vanilla_cakes' %}">
+                    Vanilla Cakes
+                </a>
+            </p>
+
+        </div>
+
+        <div class="category-card more-card">
+
+            <div class="dots">
+                •••
+            </div>
+
+            <p>
+                <a href="{% url 'categories' %}">
+                    More
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= OFFERS ================= -->
+
+<section class="offers">
+
+    <div class="offer-card birthday-offer">
+
+        <div>
+
+            <h2>
+                Birthday Special
+            </h2>
+
+            <h3>
+                Flat 20% OFF
+            </h3>
+
+            <p>
+                Make birthdays extra special<br>
+                with our bestsellers.
+            </p>
+
+            <a href="{% url 'birthday_cakes' %}"
+               class="offer-btn">
+                Order Now
+            </a>
+
+        </div>
+
+        <img src="{% static 'images/image2.jpeg' %}"
+             alt="Birthday cake">
+
+    </div>
+
+    <div class="offer-card midnight-offer">
+
+        <div>
+
+            <h2>
+                Midnight Surprise
+            </h2>
+
+            <h3>
+                We Deliver Emotions
+            </h3>
+
+            <p>
+                Send love at midnight with<br>
+                our surprise delivery.
+            </p>
+
+            <a href="{% url 'categories' %}"
+               class="offer-btn">
+                Send Now
+            </a>
+
+        </div>
+
+        <img src="{% static 'images/image6.jpeg' %}"
+             alt="Chocolate cake">
+
+    </div>
+
+    <div class="offer-card custom-offer">
+
+        <div>
+
+            <h2>
+                Custom Cakes
+            </h2>
+
+            <h3>
+                Made Just For You
+            </h3>
+
+            <p>
+                Your idea, our creation!<br>
+                Design your dream cake.
+            </p>
+
+            <a href="{% url 'categories' %}"
+               class="offer-btn">
+                Customize Now
+            </a>
+
+        </div>
+
+        <img src="{% static 'images/image9.jpeg' %}"
+             alt="Custom cake">
+
+    </div>
+
+</section>
+
+<!-- ================= BEST SELLERS ================= -->
+
+<section class="products"
+         id="products">
+
+    <div class="section-title product-title">
+
+        <h2>
+            Best Sellers
+        </h2>
+
+    </div>
+
+    <div class="heart-line">
+        ─── ♡ ───
+    </div>
+
+    <div class="product-grid">
+
+    {% for product in products %}
+
+    <div class="product-card">
+
+        <img src="{% static 'images/' %}{{ product.image }}"
+             alt="{{ product.name }}">
+
+        <div class="product-info">
+
+            <h3>
+                {{ product.name }}
+            </h3>
+
+            <div class="rating">
+                ★★★★★
+                <span>(128)</span>
+            </div>
+
+            <h2>
+                ₹{{ product.price }}
+            </h2>
+
+            <a href="{% url 'add_to_cart' product.id %}"
+               class="add-to-cart-btn">
+
+                <i class="fa-solid fa-cart-plus"></i>
+                Add to Cart
+                <i class="fa-solid fa-cart-shopping"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <p>No products available.</p>
+
+    {% endfor %}
+
+</div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="footer-features">
+
+    <div class="footer-item">
+
+        <i class="fa-solid fa-truck"></i>
+
+        <div>
+
+            <h3>
+                Free Delivery
+            </h3>
+
+            <p>
+                On orders above ₹599
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-item">
+
+        <i class="fa-solid fa-wallet"></i>
+
+        <div>
+
+            <h3>
+                Secure Payment
+            </h3>
+
+            <p>
+                100% safe & secure
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-item">
+
+        <i class="fa-solid fa-gift"></i>
+
+        <div>
+
+            <h3>
+                Premium Quality
+            </h3>
+
+            <p>
+                Fresh & best ingredients
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-item">
+
+        <i class="fa-solid fa-headset"></i>
+
+        <div>
+
+            <h3>
+                24/7 Support
+            </h3>
+
+            <p>
+                We're here for you
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

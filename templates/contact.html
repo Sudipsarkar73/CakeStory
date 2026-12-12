@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact CakeStory{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<!-- ================= CONTACT US ================= -->
+
+<section class="site-section site-contact"
+         id="contact">
+
+    <div class="site-title">
+
+        <h2>
+            Get In <span>Touch</span>
+        </h2>
+
+        <div class="site-rule">
+            ♡ ───── ♡
+        </div>
+
+        <p>
+            Have a question or want a custom cake?
+            We'd love to hear from you!
+        </p>
+
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-info">
+
+            <h3>
+                Contact Information
+            </h3>
+
+            <p>
+                Reach out to us any time — our team is always happy
+                to help you plan something sweet.
+            </p>
+
+            <div class="contact-row">
+
+                <div class="icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Our Address
+                    </strong>
+
+                    <span>
+                        123 Cake Street, Sweet City, West Bengal
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="contact-row">
+
+                <div class="icon">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Phone
+                    </strong>
+
+                    <span>
+                        +91 12345 67890
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="contact-row">
+
+                <div class="icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Email
+                    </strong>
+
+                    <span>
+                        hello@cakestory.com
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <form class="contact-form">
+
+            <h3>
+                Send Us a Message
+            </h3>
+
+            <div class="form-row">
+
+                <input type="text"
+                       placeholder="Your Name"
+                       required>
+
+                <input type="email"
+                       placeholder="Your Email"
+                       required>
+
+            </div>
+
+            <input type="text"
+                   placeholder="Subject">
+
+            <textarea
+                placeholder="Tell us about your cake or query..."></textarea>
+
+            <button type="submit">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Send Message
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="footer-features">
+
+    <div class="footer-item">
+
+        <i class="fa-solid fa-truck"></i>
+
+        <div>
+
+            <h3>
+                Free Delivery
+            </h3>
+
+            <p>
+                On orders above ₹599
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-item">
+
+        <i class="fa-solid fa-wallet"></i>
+
+        <div>
+
+            <h3>
+                Secure Payment
+            </h3>
+
+            <p>
+                100% safe &amp; secure
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-item">
+
+        <i class="fa-solid fa-gift"></i>
+
+        <div>
+
+            <h3>
+                Premium Quality
+            </h3>
+
+            <p>
+                Fresh &amp; best ingredients
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-item">
+
+        <i class="fa-solid fa-headset"></i>
+
+        <div>
+
+            <h3>
+                24/7 Support
+            </h3>
+
+            <p>
+                We're here for you
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

@@ -1,0 +1,446 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CakeStory - Shopping Cart{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ================= MAIN ================= -->
+
+<main class="container">
+
+    <!-- ================= LEFT SECTION ================= -->
+
+    <section class="cart-section">
+
+        <!-- PAGE TITLE -->
+
+        <div class="cart-heading">
+
+            <div>
+
+                <h2>
+                    Shopping Cart
+                    <span>♡</span>
+                </h2>
+
+                <p>You have {{ total_items }} items in your cart</p>
+
+            </div>
+
+            <a href="{% url 'categories' %}" class="continue-shopping">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Continue Shopping
+
+            </a>
+
+        </div>
+
+        <!-- ================= CART CARD ================= -->
+
+        {% for item in cart_products %}
+
+<div class="cart-item">
+
+    <div class="product-image">
+        <img src="{% static 'images/' %}{{ item.product.image }}"
+             alt="{{ item.product.name }}">
+    </div>
+
+    <div class="product-details">
+
+        <h3>{{ item.product.name }}</h3>
+
+        <div class="product-meta">
+            <span>
+                <i class="fa-solid fa-cake-candles"></i>
+                Cake
+            </span>
+
+            <span>•</span>
+
+            <span>
+                {% if item.product.description %}
+                    {{ item.product.description|truncatewords:3 }}
+                {% else %}
+                    Freshly Baked
+                {% endif %}
+            </span>
+        </div>
+
+        <p>
+            {{ item.product.description|truncatewords:15 }}
+        </p>
+
+    </div>
+
+    <div class="item-controls">
+
+        <strong>₹{{ item.product.price }}</strong>
+
+        <button class="button">
+        <a href="{% url 'remove_from_cart' item.product.id %}" class="remove">
+             ×
+        </a>
+        </button>
+
+        <div class="quantity">
+            <a href="{% url 'decrease_cart' item.product.id %}">-</a>
+            <span>{{ item.quantity }}</span>
+            <a href="{% url 'increase_cart' item.product.id %}">+</a>
+        </div>
+
+        <a href="{% url 'wishlist' %}">
+            Move to Wishlist
+            <i class="fa-regular fa-heart"></i>
+        </a>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="empty-cart">
+    <h3>Your cart is empty 🛒</h3>
+    <p>Add some delicious cakes to your cart!</p>
+</div>
+
+{% endfor %}
+
+        <!-- ================= RECOMMENDATIONS ================= -->
+
+        <div class="recommendations">
+
+            <h2>
+                You may also like
+                <span>♡</span>
+            </h2>
+
+            <div class="recommendation-wrapper">
+
+                <!-- PRODUCT 1 -->
+
+                <div class="recommend-card">
+
+                    <div class="recommend-image">
+
+                        <img
+                            src="{% static 'images/choco13.jpeg' %}"
+                            alt="Blueberry Cheesecake">
+
+                        <button>
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="recommend-info">
+
+                        <h3>Blueberry Cheesecake</h3>
+
+                        <div>
+                            <strong>₹999</strong>
+
+                            <button>Add to Cart</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PRODUCT 2 -->
+
+                <div class="recommend-card">
+
+                    <div class="recommend-image">
+
+                        <img
+                            src="{% static 'images/anni10.jpeg' %}"
+                            alt="Butterscotch Cake">
+
+                        <button>
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="recommend-info">
+
+                        <h3>Butterscotch Cake</h3>
+
+                        <div>
+                            <strong>₹749</strong>
+
+                            <button>Add to Cart</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PRODUCT 3 -->
+
+                <div class="recommend-card">
+
+                    <div class="recommend-image">
+
+                        <img
+                            src="{% static 'images/image6.jpeg' %}"
+                            alt="Black Forest Cake">
+
+                        <button>
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="recommend-info">
+
+                        <h3>Black Forest Cake</h3>
+
+                        <div>
+                            <strong>₹899</strong>
+
+                            <button>Add to Cart</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PRODUCT 4 -->
+
+                <div class="recommend-card">
+
+                    <div class="recommend-image">
+
+                        <img
+                            src="{% static 'images/image8.jpeg' %}"
+                            alt="Mango Delight Cake">
+
+                        <button>
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="recommend-info">
+
+                        <h3>Mango Delight Cake</h3>
+
+                        <div>
+                            <strong>₹799</strong>
+
+                            <button>Add to Cart</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PRODUCT 5 -->
+
+                <div class="recommend-card">
+
+                    <div class="recommend-image">
+
+                        <img
+                            src="{% static 'images/image2.jpeg' %}"
+                            alt="KitKat Chocolate Cake">
+
+                        <button>
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="recommend-info">
+
+                        <h3>KitKat Chocolate Cake</h3>
+
+                        <div>
+                            <strong>₹1,049</strong>
+
+                            <button>Add to Cart</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="next-button">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= RIGHT SECTION ================= -->
+
+    <aside class="right-section">
+
+        <!-- ORDER SUMMARY -->
+
+        <div class="summary-card">
+
+            <h2>Order Summary</h2>
+
+            <div class="pink-line">
+                ──♡──
+            </div>
+
+            <div class="summary-row">
+
+                <span>Subtotal ({{ total_items }} items)</span>
+                <strong>₹{{ subtotal }}</strong>
+            </div>
+
+            <div class="summary-row">
+
+                <span>Delivery Charge</span>
+
+                <strong>₹{{ delivery_charge }}</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Packaging Charge</span>
+
+                <strong>₹{{ packaging_charge }}</strong>
+
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="total-row">
+
+                <div>
+                    <h3>Total Amount</h3>
+                    <p>(Inclusive of all taxes)</p>
+                </div>
+
+                <strong>₹{{ total }}</strong>
+
+            </div>
+
+            <!-- FREE DELIVERY -->
+
+            <div class="free-delivery">
+
+                <i class="fa-solid fa-truck"></i>
+
+                <p>
+                    Yay! You are <strong>₹805</strong> away from
+                    <b>FREE Delivery</b>
+                </p>
+
+            </div>
+
+            <!-- CHECKOUT -->
+
+            <button class="checkout">
+                <a href="{% url 'checkout' %}" class="checkout">
+
+                <i class="fa-solid fa-lock"></i>
+
+                Proceed to Checkout
+
+                </a>
+            </button>
+
+            <div class="secure">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Secure Checkout
+
+            </div>
+
+        </div>
+
+        <!-- GIFT MESSAGE -->
+
+        <div class="gift-card">
+
+            <div class="gift-icon">
+
+                <i class="fa-solid fa-gift"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Add a Gift Message</h3>
+
+                <p>Make your order extra special</p>
+
+            </div>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </div>
+
+    </aside>
+
+</main>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <div class="feature">
+
+        <i class="fa-solid fa-truck"></i>
+
+        <div>
+            <h4>Free Delivery</h4>
+            <p>On orders above ₹599</p>
+        </div>
+
+    </div>
+
+    <div class="feature">
+
+        <i class="fa-regular fa-credit-card"></i>
+
+        <div>
+            <h4>Secure Payment</h4>
+            <p>100% safe & secure</p>
+        </div>
+
+    </div>
+
+    <div class="feature">
+
+        <i class="fa-regular fa-star"></i>
+
+        <div>
+            <h4>Premium Quality</h4>
+            <p>Fresh & best ingredients</p>
+        </div>
+
+    </div>
+
+    <div class="feature">
+
+        <i class="fa-solid fa-headset"></i>
+
+        <div>
+            <h4>24/7 Support</h4>
+            <p>We're here for you</p>
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

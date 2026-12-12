@@ -1,0 +1,133 @@
+/* =========================
+   SIDEBAR
+========================= */
+
+.category-sidebar {
+    background: white;
+
+    border: 1px solid #eeeeee;
+
+    border-radius: 12px;
+
+    padding: 18px 14px;
+
+    box-shadow:
+        0 3px 12px rgba(0,0,0,0.03);
+
+    height: fit-content;
+}
+
+.category-sidebar > h3 {
+    color: #e83e6f;
+
+    font-size: 14px;
+
+    margin: 3px 5px 13px;
+}
+
+
+/* CATEGORY LINKS */
+
+.category-link {
+    height: 45px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 10px;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 0 10px;
+
+    text-decoration: none;
+
+    color: #444;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    margin-bottom: 2px;
+
+    transition: 0.3s;
+}
+
+.category-link > i {
+    font-size: 9px;
+    justify-self: end;
+    color: #aaa;
+}
+
+.category-link:hover {
+    background: #fff0f4;
+
+    color: #e83e6f;
+}
+
+.category-link.active {
+    background: #ffedf2;
+
+    color: #e83e6f;
+
+    font-weight: 600;
+}
+
+
+/* CUSTOM CAKE BOX */
+
+.custom-box {
+    margin-top: 22px;
+
+    padding: 14px 12px;
+
+    border-radius: 9px;
+
+    background: #ffe9ef;
+
+    display: flex;
+
+    gap: 12px;
+
+    align-items: flex-start;
+}
+
+.gift-icon {
+    color: #e83e6f;
+
+    font-size: 27px;
+
+    margin-top: 3px;
+}
+
+.custom-box p {
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    margin-bottom: 9px;
+}
+
+.custom-box button {
+    width: 125px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    padding: 8px 10px;
+
+    background: #e83e6f;
+
+    color: white;
+
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+.custom-box button:hover {
+    background: #d72f61;
+}
+
